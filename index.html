@@ -6,14 +6,17 @@
   <title>Mi Cumpleaños! Déjame una carta o regalo</title>
   <style>
     :root {
-      --bg: #fdf6f9;
+      --bg: #f3efe9;
+      --paper: #fcfaf7;
       --card: #ffffff;
-      --accent: #f4a6b8;
-      --accent-dark: #e27d96;
-      --lilac: #d8c8f2;
-      --text: #4a3f46;
-      --muted: #8a7b84;
-      --border: #f0dde4;
+      --ink: #2b2733;
+      --muted: #6c6478;
+      --line: #2b2733;
+      --lilac: #c8b8eb;
+      --sky: #b7dcf5;
+      --butter: #f6df8c;
+      --mint: #b8e3d0;
+      --rose: #f6bfd0;
     }
 
     * {
@@ -23,63 +26,91 @@
     }
 
     body {
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: linear-gradient(135deg, #fdf6f9 0%, #f5eefa 50%, #fff4e8 100%);
-      color: var(--text);
+      font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
       min-height: 100vh;
-      padding: 2rem 1rem 4rem;
+      padding: 2.2rem 1rem 4rem;
       display: flex;
       justify-content: center;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(200, 184, 235, 0.38), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(183, 220, 245, 0.42), transparent 38%),
+        radial-gradient(circle at 82% 86%, rgba(246, 223, 140, 0.32), transparent 40%),
+        repeating-radial-gradient(circle at 0 0, rgba(43, 39, 51, 0.025) 0, rgba(43, 39, 51, 0.025) 1px, transparent 1px, transparent 7px);
     }
 
     .container {
       width: 100%;
-      max-width: 600px;
+      max-width: 610px;
+      position: relative;
     }
 
     header {
       text-align: center;
-      margin-bottom: 1.8rem;
+      margin-bottom: 1.7rem;
+      position: relative;
     }
 
     .badge {
       display: inline-block;
-      background: var(--lilac);
-      color: #463266;
-      padding: 0.35rem 0.9rem;
+      background: var(--butter);
+      color: var(--ink);
+      border: 2px solid var(--line);
+      padding: 0.35rem 1rem;
       border-radius: 999px;
       font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 3px 3px 0 var(--line);
+      transform: rotate(-1.5deg);
+      margin-bottom: 0.9rem;
     }
 
     h1 {
-      font-size: 2rem;
-      margin-bottom: 0.5rem;
-      color: #3d2c36;
+      font-size: 2.15rem;
+      margin-bottom: 0.45rem;
+      color: var(--ink);
+      text-shadow: 2px 2px 0 var(--sky);
     }
 
     header p {
       color: var(--muted);
       font-size: 1rem;
       line-height: 1.5;
+      max-width: 480px;
+      margin: 0 auto;
     }
 
     .card {
       background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 22px;
-      padding: 1.6rem;
-      box-shadow: 0 10px 30px rgba(210, 150, 175, 0.14);
+      border: 2.5px solid var(--line);
+      border-radius: 24px 18px 26px 20px;
+      padding: 1.65rem;
+      box-shadow: 6px 6px 0 var(--lilac);
       margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -11px;
+      left: 28px;
+      width: 78px;
+      height: 20px;
+      background: rgba(183, 220, 245, 0.85);
+      border: 1.5px solid var(--line);
+      border-radius: 4px;
+      transform: rotate(-3deg);
     }
 
     label {
       display: block;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.95rem;
       margin-bottom: 0.45rem;
-      margin-top: 1rem;
+      margin-top: 1.05rem;
     }
 
     label:first-of-type {
@@ -90,75 +121,285 @@
     input[type="url"],
     textarea {
       width: 100%;
-      padding: 0.75rem 0.95rem;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
+      padding: 0.78rem 0.98rem;
+      border: 2px solid var(--line);
+      border-radius: 14px;
       font-family: inherit;
       font-size: 0.95rem;
-      color: var(--text);
-      background: #fffcfd;
-      transition: border-color 0.2s;
+      color: var(--ink);
+      background: var(--paper);
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
     }
 
     input[type="text"]:focus,
     input[type="url"]:focus,
     textarea:focus {
       outline: none;
-      border-color: var(--accent-dark);
+      background: #ffffff;
+      box-shadow: 3px 3px 0 var(--butter);
+      transform: translate(-1px, -1px);
     }
 
     textarea {
-      min-height: 130px;
+      min-height: 132px;
       resize: vertical;
     }
 
     .gifts {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 0.6rem;
-      margin-top: 0.3rem;
+      grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.35rem;
     }
 
     .gift-option {
-      border: 1.5px solid var(--border);
-      background: #fffcfd;
-      border-radius: 12px;
-      padding: 0.65rem 0.5rem;
+      border: 2px solid var(--line);
+      background: var(--paper);
+      border-radius: 16px 12px 15px 13px;
+      padding: 0.72rem 0.55rem;
       text-align: center;
       cursor: pointer;
-      font-size: 0.88rem;
-      transition: all 0.2s;
+      font-size: 0.89rem;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
       user-select: none;
     }
 
     .gift-option span {
       display: block;
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       margin-bottom: 0.25rem;
     }
 
+    .gift-option:hover {
+      transform: translate(-1px, -2px) rotate(-1deg);
+      box-shadow: 3px 3px 0 var(--sky);
+    }
+
     .gift-option.active {
-      border-color: var(--accent-dark);
-      background: #fdeef3;
-      font-weight: 600;
-      transform: translateY(-2px);
+      background: var(--lilac);
+      font-weight: 700;
+      transform: translate(-2px, -2px) rotate(1deg);
+      box-shadow: 4px 4px 0 var(--line);
     }
 
     button[type="submit"] {
       width: 100%;
-      margin-top: 1.4rem;
-      padding: 0.85rem 1rem;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
-      color: #fff;
+      margin-top: 1.45rem;
+      padding: 0.92rem 1rem;
+      border: 2.5px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(90deg, var(--rose) 0%, var(--lilac) 55%, var(--sky) 100%);
+      color: var(--ink);
       font-size: 1rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      transition: transform 0.15s, opacity 0.2s;
+      box-shadow: 4px 4px 0 var(--line);
+      transition: transform 0.12s, box-shadow 0.12s, opacity 0.2s;
     }
 
     button[type="submit"]:hover {
-      opacity: 0.94;
-      transform: translateY(-1px);
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--line);
     }
+
+    button[type="submit"]:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--line);
+    }
+
+    button[type="submit"]:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: 2px 2px 0 var(--line);
+    }
+
+    .status {
+      margin-top: 0.95rem;
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      min-height: 1.2rem;
+    }
+
+    .status.ok { color: #1f6f4a; }
+    .status.err { color: #b4232c; }
+
+    .wall-title {
+      font-size: 1.12rem;
+      margin-bottom: 0.85rem;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .note {
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.75rem;
+      box-shadow: 3px 3px 0 var(--mint);
+    }
+
+    .note-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .note p {
+      font-size: 0.95rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">✦ Especial de Cumpleaños ✦</div>
+      <h1>¡Es mi cumple!</h1>
+      <p>Déjame una cartita, un buen deseo o un regalito simbólico. Lo voy a guardar con mucho cariño.</p>
+    </header>
+
+    <div class="card">
+      <form id="bdayForm">
+        <label for="sender">Tu nombre o apodo (opcional)</label>
+        <input type="text" id="sender" name="sender" maxlength="40" placeholder="Ej. Tu amigo secreto" />
+
+        <label>Elige un regalito</label>
+        <div class="gifts" id="giftGrid">
+          <div class="gift-option active" data-gift="Solo carta"><span>💌</span>Solo carta</div>
+          <div class="gift-option" data-gift="Una canción"><span>🎵</span>Una canción</div>
+          <div class="gift-option" data-gift="Un café"><span>☕</span>Un café</div>
+          <div class="gift-option" data-gift="Un dibujo"><span>🎨</span>Un dibujo</div>
+          <div class="gift-option" data-gift="Un pastelito"><span>🧁</span>Un pastelito</div>
+          <div class="gift-option" data-gift="Una partida"><span>🎮</span>Una partida</div>
+        </div>
+        <input type="hidden" id="selectedGift" name="gift" value="Solo carta" />
+
+        <label for="message">Tu carta o mensaje</label>
+        <textarea id="message" name="message" maxlength="800" required placeholder="Escribe aquí lo que me quieras decir..."></textarea>
+
+        <label for="giftLink">Link de canción, dibujo o regalo (opcional)</label>
+        <input type="url" id="giftLink" name="link" placeholder="https://..." />
+
+        <button type="submit" id="submitBtn">Enviar carta y regalo</button>
+        <div class="status" id="statusMsg"></div>
+      </form>
+    </div>
+
+    <div class="card" id="previewCard" style="display: none;">
+      <div class="wall-title">Tus mensajes enviados (vista previa)</div>
+      <div id="notesWall"></div>
+    </div>
+
+    <footer>☆ Hecho con cariño para mi cumple · zitle ☆</footer>
+  </div>
+
+  <script>
+    const FORMSPREE_URL = "https://formspree.io/f/mzegkadl";
+    const giftOptions = document.querySelectorAll(".gift-option");
+    const selectedGiftInput = document.getElementById("selectedGift");
+    const form = document.getElementById("bdayForm");
+    const statusMsg = document.getElementById("statusMsg");
+    const submitBtn = document.getElementById("submitBtn");
+    const previewCard = document.getElementById("previewCard");
+    const notesWall = document.getElementById("notesWall");
+
+    giftOptions.forEach((opt) => {
+      opt.addEventListener("click", () => {
+        giftOptions.forEach((o) => o.classList.remove("active"));
+        opt.classList.add("active");
+        selectedGiftInput.value = opt.dataset.gift || "Solo carta";
+      });
+    });
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function addPreviewNote(sender, gift, message, link) {
+      previewCard.style.display = "block";
+      const note = document.createElement("div");
+      note.className = "note";
+      const safeSender = escapeHtml(sender || "Anónimo");
+      const safeGift = escapeHtml(gift || "Solo carta");
+      const safeMessage = escapeHtml(message);
+      const safeLink = link && /^https?:\/\//i.test(link) ? escapeHtml(link) : "";
+      const linkHtml = safeLink
+        ? ` · <a href="${safeLink}" target="_blank" rel="noopener noreferrer">Ver enlace</a>`
+        : "";
+
+      note.innerHTML = `
+        <div class="note-header">
+          <strong>${safeSender}</strong>
+          <span>${safeGift}${linkHtml}</span>
+        </div>
+        <p>${safeMessage}</p>
+      `;
+      notesWall.prepend(note);
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const sender = document.getElementById("sender").value.trim();
+      const gift = selectedGiftInput.value;
+      const message = document.getElementById("message").value.trim();
+      const link = document.getElementById("giftLink").value.trim();
+
+      if (!message) return;
+
+      submitBtn.disabled = true;
+      statusMsg.className = "status";
+      statusMsg.textContent = "Enviando...";
+
+      try {
+        const res = await fetch(FORMSPREE_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            sender: sender || "Anónimo",
+            gift,
+            message,
+            link
+          })
+        });
+
+        if (!res.ok) throw new Error("Error al enviar");
+
+        statusMsg.className = "status ok";
+        statusMsg.textContent = "¡Listo! Tu carta y regalito ya se enviaron.";
+        addPreviewNote(sender, gift, message, link);
+        form.reset();
+        giftOptions.forEach((o, i) => o.classList.toggle("active", i === 0));
+        selectedGiftInput.value = "Solo carta";
+      } catch (err) {
+        statusMsg.className = "status err";
+        statusMsg.textContent = "No se pudo enviar. Revisa tu conexión o inténtalo de nuevo.";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
