@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HBD CHUCHITO! · Bitácora de Cumpleaños</title>
+  <style>
+    :root {
+      --bg: #ece6de;
+      --paper: #fcfaf7;
+      --card: #ffffff;
+      --ink: #26222e;
+      --muted: #645c73;
+      --line: #26222e;
+      --lilac: #c8b8eb;
+      --sky: #b7dcf5;
+      --butter: #f6df8c;
+      --mint: #b8e3d0;
+      --rose: #f6bfd0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 2.2rem 1rem 4rem;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 16%, rgba(200, 184, 235, 0.45), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(183, 220, 245, 0.48), transparent 38%),
+        radial-gradient(circle at 82% 86%, rgba(246, 223, 140, 0.38), transparent 40%),
+        repeating-radial-gradient(circle at 0 0, rgba(38, 34, 46, 0.035) 0, rgba(38, 34, 46, 0.035) 1px, transparent 1px, transparent 7px);
+    }
+
+    /* Stickers animados de fondo (nunca bloquean clics) */
+    .doodle-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .doodle {
+      position: absolute;
+      opacity: 0.9;
+      filter: drop-shadow(2px 2px 0 var(--line));
+    }
+
+    .doodle.star-1 {
+      top: 7%;
+      left: 5%;
+      width: 58px;
+      animation: floatTilt 5.5s ease-in-out infinite;
+    }
+
+    .doodle.flower-1 {
+      top: 18%;
+      right: 6%;
+      width: 66px;
+      animation: spinSlow 14s linear infinite, floatTilt 6s ease-in-out infinite;
+    }
+
+    .doodle.spark-1 {
+      bottom: 14%;
+      left: 7%;
+      width: 52px;
+      animation: pulsePop 3.2s ease-in-out infinite;
+    }
+
+    .doodle.cloud-1 {
+      bottom: 10%;
+      right: 5%;
+      width: 74px;
+      animation: floatTilt 7s ease-in-out infinite reverse;
+    }
+
+    @keyframes floatTilt {
+      0%, 100% { transform: translateY(0px) rotate(-5deg); }
+      50% { transform: translateY(-10px) rotate(6deg); }
+    }
+
+    @keyframes pulsePop {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.14) rotate(12deg); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 650px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header { text-align: center; margin-bottom: 1.65rem; }
+
+    .badge {
+      display: inline-block;
+      background: var(--butter);
+      border: 2.5px solid var(--line);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+      box-shadow: 3px 3px 0 var(--line);
+      animation: badgeWiggle 4s ease-in-out infinite;
+    }
+
+    @keyframes badgeWiggle {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+
+    .rainbow-title {
+      font-size: clamp(2.3rem, 7vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      background: linear-gradient(90deg, #ff7eb6, #b78cff, #5cc8ff, #55d6a3, #ffd166, #ff7eb6);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--line);
+      filter: drop-shadow(3px 3px 0 var(--line));
+      animation: colorShift 6s linear infinite;
+    }
+
+    @keyframes colorShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 2.5px solid var(--line);
+      border-radius: 24px 18px 26px 20px;
+      padding: 1.6rem;
+      box-shadow: 6px 6px 0 var(--lilac);
+      margin-bottom: 1.45rem;
+      
