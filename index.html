@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HBD CHUCHITO! · Diario de Bitácora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ece6de;
+      --paper: #fcfaf7;
+      --card: #ffffff;
+      --ink: #26222e;
+      --muted: #645c73;
+      --line: #26222e;
+      --lilac: #c8b8eb;
+      --peach: #f5c6aa;
+      --mint: #bfe3d0;
+      --sky-top: #cfe9ff;
+      --sky-bot: #f7efe2;
+    }
+
+    body.night {
+      --bg: #141729;
+      --paper: #1c213b;
+      --card: #242b4d;
+      --ink: #f3efe9;
+      --muted: #b7bdd9;
+      --line: #e9e2f8;
+      --lilac: #5a4b8c;
+      --peach: #7c4f58;
+      --mint: #2f5c58;
+      --sky-top: #0c1024;
+      --sky-bot: #1f2647;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Patrick Hand", cursive, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bot) 52%, var(--bg) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.8s ease, color 0.4s ease;
+    }
+
+    /* Cielo animado: nubes de día / estrellas de noche */
+    .sky-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.78);
+      border: 2px solid rgba(38, 34, 46, 0.18);
+      border-radius: 999px;
+      animation: driftCloud linear infinite;
+      transition: opacity 0.6s ease;
+    }
+    .cloud::before, .cloud::after {
+      content: "";
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .cloud::before { width: 55%; height: 130%; top: -55%; left: 14%; }
+    .cloud::after { width: 45%; height: 110%; top: -40%; right: 14%; }
+    body.night .cloud { opacity: 0; }
+
+    @keyframes driftCloud {
+      from { transform: translateX(-220px); }
+      to { transform: translateX(115vw); }
+    }
+
+    .star-dot {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #fff6c2;
+      opacity: 0;
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+    body.night .star-dot { opacity: 0.9; }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.7); opacity: 0.35; }
+      50% { transform: scale(1.4); opacity: 1; }
+    }
+
+    /* Animación de entrada */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, var(--lilac), var(--sky-top) 60%, var(--bg));
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+    .intro-overlay.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .intro-card {
+      text-align: center;
+      padding: 2rem 2.4rem;
+      background: var(--paper);
+      border: 3px solid var(--line);
+      border-radius: 26px 18px 28px 20px;
+      box-shadow: 7px 7px 0 var(--line);
+      animation: popIn 0.6s cubic-bezier(0.2, 1.3, 0.4, 1);
+    }
+    @keyframes popIn {
+      from { transform: scale(0.82) rotate(-2deg); opacity: 0; }
+      to { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .intro-card h2 {
+      font-family: "Caveat", cursive;
+      font-size: 2.6rem;
+      margin: 0.2rem 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 1.4rem 1rem 3rem;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .pill-btn {
+      font-family: "Patrick Hand", cursive;
+      font-size: 1.05rem;
+      padding: 0.45rem 0.95rem;
+      border: 2.5px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--line);
+      transition: transform 0.15s ease;
+    }
+    .pill-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--line); }
+
+    header.hero {
+      text-align: center;
+      background: var(--paper);
+      border: 3px solid var(--line);
+      border-radius: 28px 20px 30px 22px;
+      padding: 1.5rem 1.2rem;
+      box-shadow: 6px 6px 0 var(--line);
+      margin-bottom: 1.4rem;
+    }
+    header.hero h1 {
+      font-family: "Caveat", cursive;
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      margin: 0;
+      line-height: 1;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 3px solid var(--line);
+      border-radius: 24px 18px 26px 20px;
+      padding: 1.4rem;
+      box-shadow: 6px 6px 0 var(--line);
+      margin-bottom: 1.5rem;
+    }
+
+    .row-mode, .gifts, .palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    label {
+      display: block;
+      font-size: 1.15rem;
+      margin: 0.9rem 0 0.3rem;
+    }
+
+    input[type="text"], input[type="url"], textarea {
+      width: 100%;
+      font-family: "Patrick Hand", cursive;
+      font-size: 1.15rem;
+      color: var(--ink);
+      background: var(--card);
+      border: 2.5px solid var(--line);
+      border-radius: 14px;
+      padding: 0.65rem 0.85rem;
+    }
+
+    .mode-btn, .gift-option {
+      font-family: "Patrick Hand", cursive;
+      font-size: 1.1rem;
+      padding: 0.48rem 0.9rem;
+      border: 2.5px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .mode-btn.active, .gift-option.active {
+      background: var(--lilac);
+      box-shadow: 3px 3px 0 var(--line);
+    }
+
+    /* Emojis animados en opciones */
+    .gift-option .emo {
+      display: inline-block;
+      animation: emojiBounce 2.2s ease-in-out infinite;
+    }
+    .gift-option:nth-child(2) .emo { animation-delay: 0.25s; }
+    .gift-option:nth-child(3) .emo { animation-delay: 0.5s; }
+    .gift-option:nth-child(4) .emo { animation-delay: 0.75s; }
+    .gift-option:nth-child(5) .emo { animation-delay: 1s; }
+    @keyframes emojiBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(-8deg); }
+    }
+
+    /* Lienzo tipo nube */
+    .cloud-canvas-wrap {
+      position: relative;
+      background: radial-gradient(circle at 50% 50%, #ffffff 68%, #eef6ff 100%);
+      border: 3px dashed var(--line);
+      border-radius: 46px 34px 48px 36px;
+      padding: 0.55rem;
+      box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.75), 4px 4px 0 var(--line);
+    }
+    canvas#drawPad {
+      width: 100%;
+      height: 190px;
+      display: block;
+      touch-action: none;
+      border-radius: 36px;
+    }
+
+    .swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2.5px solid var(--line);
+      cursor: pointer;
+    }
+    .swatch.active { transform: scale(1.18); box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--line); }
+
+    .consent-box {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border: 2.5px solid var(--line);
+      border-radius: 16px;
+      background: var(--mint);
+      color: #1c2229;
+    }
+    .consent-box label {
+      margin: 0;
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-start;
+      cursor: pointer;
+    }
+    .consent-note {
+      display: block;
+      font-size: 0.98rem;
+      margin-top: 0.25rem;
+      opacity: 0.9;
+    }
+
+    .submit-btn {
+      margin-top: 1.1rem;
+      width: 100%;
+      font-family: "Caveat", cursive;
+      font-size: 1.9rem;
+      padding: 0.55rem 1rem;
+      border: 3px solid var(--line);
+      border-radius: 18px;
+      background: var(--peach);
+      color: #26222e;
+      cursor: pointer;
+      box-shadow: 5px 5px 0 var(--line);
+    }
+
+    .status { margin-top: 0.7rem; font-size: 1.15rem; text-align: center; }
+    .status.ok { color: #1b7a4b; }
+    .status.err { color: #c0392b; }
+
+    /* Banner glitch corrupto */
+    .glitch-banner {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border: 3px solid #ff2a6d;
+      background: #120914;
+      color: #ff6b9d;
+      font-family: monospace;
+      font-weight: 700;
+      font-size: 1.15rem;
+      text-align: center;
+      letter-spacing: 0.06em;
+      text-shadow: 2px 0 #05d9e8, -2px 0 #ff2a6d;
+      animation: glitchShake 0.18s infinite;
+    }
+    .glitch-banner.show { display: block; }
+    @keyframes glitchShake {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-2px, 1px); }
+      50% { transform: translate(2px, -1px); }
+      75% { transform: translate(-1px, -2px); }
+      100% { transform: translate(1px, 2px); }
+    }
+
+    /* Muro de bitácora */
+    .notes-wall {
+      display: grid;
+      gap: 0.9rem;
+    }
+    .note {
+      background: var(--card);
+      border: 2.5px solid var(--line);
+      border-radius: 20px 14px 22px 16px;
+      padding: 0.95rem 1.05rem;
+      box-shadow: 4px 4px 0 var(--line);
+    }
+    .note-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 1.5px dashed rgba(120, 120, 150, 0.45);
+      padding-bottom: 0.35rem;
+      margin-bottom: 0.45rem;
+    }
+    .note-cloud-img {
+      margin-top: 0.65rem;
+      max-width: 100%;
+      border-radius: 36px 26px 38px 28px;
+      border: 2.5px dashed var(--line);
+      background: #ffffff;
+      padding: 0.3rem;
+      box-shadow: 0 0 0 5px rgba(220, 238, 255, 0.75);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      padding: 1rem;
+      font-size: 1.05rem;
+      color: var(--muted);
+      border-top: 2px dashed rgba(120, 120, 150, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="sky-layer" id="skyLayer"></div>
+
+  <div class="intro-overlay" id="introOverlay">
+    <div class="intro-card">
+      <div id="introPeriod">✦ Día soleado ✦</div>
+      <h2>HBD CHUCHITO!</h2>
+      <p>Abriendo tu diario dibujado...</p>
+      <button type="button" class="pill-btn" id="enterBtn">Entrar con sonido</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="topbar">
+      <button type="button" class="pill-btn" id="modeLabelBtn">Modo: Día (pajaritos)</button>
+      <button type="button" class="pill-btn" id="soundToggleBtn">Sonido: Off</button>
+    </div>
+
+    <header class="hero">
+      <h1>HBD CHUCHITO!</h1>
+      <p>Déjale una nota, un regalito animado o un dibujito en nube.</p>
+    </header>
+
+    <section class="panel">
+      <form id="bdayForm">
+        <div class="row-mode">
+          <button type="button" class="mode-btn active" id="namedModeBtn">Con nombre</button>
+          <button type="button" class="mode-btn" id="anonModeBtn">Anónimo</button>
+        </div>
+
+        <label for="sender">¿Quién manda?</label>
+        <input type="text" id="sender" placeholder="Tu nombre o apodo" />
+
+        <label>Elige un regalito</label>
+        <div class="gifts">
+          <button type="button" class="gift-option active" data-gift="Pastelito"><span class="emo">🎂</span> Pastelito</button>
+          <button type="button" class="gift-option" data-gift="Cartita"><span class="emo">💌</span> Cartita</button>
+          <button type="button" class="gift-option" data-gift="Estrellita"><span class="emo">⭐</span> Estrellita</button>
+          <button type="button" class="gift-option" data-gift="Cafecito"><span class="emo">☕</span> Cafecito</button>
+          <button type="button" class="gift-option" data-gift="Sorpresa"><span class="emo">🎁</span> Sorpresa</button>
+        </div>
+        <input type="hidden" id="selectedGift" value="Pastelito" />
+
+        <label for="message">Mensaje</label>
+        <textarea id="message" rows="4" required placeholder="Escríbele algo bonito..."></textarea>
+
+        <label for="giftLink">Enlace opcional (canción, foto, etc.)</label>
+        <input type="url" id="giftLink" placeholder="https://..." />
+
+        <label>Dibujo en nube</label>
+        <div class="palette" style="margin-bottom:0.55rem;align-items:center;">
+          <button type="button" class="swatch active" data-color="#26222e" style="background:#26222e;"></button>
+          <button type="button" class="swatch" data-color="#e05a8d" style="background:#e05a8d;"></button>
+          <button type="button" class="swatch" data-color="#6c5ce7" style="background:#6c5ce7;"></button>
+          <button type="button" class="swatch" data-color="#2a9d8f" style="background:#2a9d8f;"></button>
+          <button type="button" class="swatch" data-color="#f4a261" style="background:#f4a261;"></button>
+          <button type="button" class="pill-btn" id="clearPadBtn">Borrar nube</button>
+        </div>
+        <div class="cloud-canvas-wrap">
+          <canvas id="drawPad" width="680" height="190"></canvas>
+        </div>
+
+        <div class="consent-box">
+          <label for="saveToLogbook">
+            <input type="checkbox" id="saveToLogbook" checked />
+            <span>
+              <strong>¿Quieres guardarlo en la bitácora?</strong>
+              <span class="consent-note">Recuerda que será visible para todos aquellos que entren a la página.</span>
+            </span>
+          </label>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">Enviar dedicatoria</button>
+        <div class="status" id="statusMsg"></div>
+        <div class="glitch-banner" id="glitchBanner"></div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2 style="font-family:'Caveat',cursive;font-size:2.1rem;margin:0 0 0.8rem;">Bitácora de Cumpleaños</h2>
+      <div class="notes-wall" id="notesWall">Cargando...</div>
+    </section>
+
+    <footer>
+      © <span id="yr"></span> Diario de Bitácora · Todos los derechos reservados.
+    </footer>
+  </div>
+
+  <script>
+    const FORMSPREE_URL = "https://formspree.io/f/mzegkadl";
+    const SUPABASE_URL = "https://lnptjpgnwjstwhzgoxg.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_HkPuBiaEtIymFTGa1ifUyg_TgOnnazO";
+
+    document.getElementById("yr").textContent = new Date().getFullYear();
+
+    // Cielo animado: nubes y estrellas
+    const skyLayer = document.getElementById("skyLayer");
+    for (let i = 0; i < 6; i++) {
+      const c = document.createElement("div");
+      c.className = "cloud";
+      const w = 110 + Math.random() * 90;
+      c.style.width = w + "px";
+      c.style.height = (w * 0.34) + "px";
+      c.style.top = (6 + Math.random() * 42) + "%";
+      c.style.animationDuration = (28 + Math.random() * 24) + "s";
+      c.style.animationDelay = (-Math.random() * 30) + "s";
+      skyLayer.appendChild(c);
+    }
+    for (let i = 0; i < 32; i++) {
+      const s = document.createElement("div");
+      s.className = "star-dot";
+      s.style.top = (Math.random() * 88) + "%";
+      s.style.left = (Math.random() * 96) + "%";
+      s.style.animationDelay = (Math.random() * 3) + "s";
+      skyLayer.appendChild(s);
+    }
+
+    // Día / Noche automático por hora
+    const hour = new Date().getHours();
+    let isNight = hour < 6 || hour >= 19;
+    const modeLabelBtn = document.getElementById("modeLabelBtn");
+    const introPeriod = document.getElementById("introPeriod");
+
+    function applyDayNight() {
+      document.body.classList.toggle("night", isNight);
+      modeLabelBtn.textContent = isNight ? "Modo: Noche (grillos)" : "Modo: Día (pajaritos)";
+      introPeriod.textContent = isNight ? "✦ Noche estrellada ✦" : "✦ Mañana / Día soleado ✦";
+    }
+    applyDayNight();
+    modeLabelBtn.addEventListener("click", () => {
+      isNight = !isNight;
+      applyDayNight();
+      if (soundOn) startAmbientSound();
+    });
+
+    // Sonido ambiente sintético (Web Audio API)
+    let audioCtx = null, soundTimer = null, soundOn = false;
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+
+    function stopAmbientSound() {
+      if (soundTimer) { clearInterval(soundTimer); soundTimer = null; }
+    }
+    function playBirdChirp() {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(1900, now);
+      osc.frequency.exponentialRampToValueAtTime(3200, now + 0.08);
+      osc.frequency.exponentialRampToValueAtTime(2200, now + 0.16);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.03, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.19);
+    }
+    function playCricket() {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(4400, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.018, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.09);
+    }
+    function startAmbientSound() {
+      stopAmbientSound();
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      soundTimer = setInterval(() => {
+        if (!soundOn) return;
+        if (isNight) { playCricket(); setTimeout(playCricket, 130); }
+        else if (Math.random() > 0.35) { playBirdChirp(); }
+      }, isNight ? 1600 : 2100);
+    }
+    soundToggleBtn.addEventListener("click", () => {
+      soundOn = !soundOn;
+      soundToggleBtn.textContent = soundOn ? "Sonido: On" : "Sonido: Off";
+      if (soundOn) startAmbientSound(); else stopAmbientSound();
+    });
+
+    const introOverlay = document.getElementById("introOverlay");
+    document.getElementById("enterBtn").addEventListener("click", () => {
+      soundOn = true;
+      soundToggleBtn.textContent = "Sonido: On";
+      startAmbientSound();
+      introOverlay.classList.add("hide");
+    });
+    setTimeout(() => introOverlay.classList.add("hide"), 3400);
+
+    // Anonimato y regalitos
+    let isAnonymous = false;
+    const namedBtn = document.getElementById("namedModeBtn");
+    const anonBtn = document.getElementById("anonModeBtn");
+    const senderInput = document.getElementById("sender");
+    const selectedGift = document.getElementById("selectedGift");
+
+    namedBtn.addEventListener("click", () => {
+      isAnonymous = false; namedBtn.classList.add("active"); anonBtn.classList.remove("active");
+      senderInput.disabled = false;
+    });
+    anonBtn.addEventListener("click", () => {
+      isAnonymous = true; anonBtn.classList.add("active"); namedBtn.classList.remove("active");
+      senderInput.value = ""; senderInput.disabled = true;
+    });
+    document.querySelectorAll(".gift-option").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".gift-option").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active"); selectedGift.value = b.dataset.gift;
+    }));
+
+    // Lienzo tipo nube
+    const canvas = document.getElementById("drawPad");
+    const ctx = canvas.getContext("2d");
+    let drawing = false, hasDrawing = false, color = "#26222e";
+    ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = 4;
+
+    document.querySelectorAll(".swatch").forEach((s) => s.addEventListener("click", () => {
+      document.querySelectorAll(".swatch").forEach((x) => x.classList.remove("active"));
+      s.classList.add("active"); color = s.dataset.color;
+    }));
+    document.getElementById("clearPadBtn").addEventListener("click", () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height); hasDrawing = false;
+    });
+
+    function getPos(e) {
+      const r = canvas.getBoundingClientRect();
+      return { x: ((e.clientX - r.left) / r.width) * canvas.width, y: ((e.clientY - r.top) / r.height) * canvas.height };
+    }
+    canvas.addEventListener("pointerdown", (e) => {
+      drawing = true; hasDrawing = true; canvas.setPointerCapture(e.pointerId);
+      const p = getPos(e); ctx.strokeStyle = color; ctx.beginPath(); ctx.moveTo(p.x, p.y);
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drawing) return;
+      const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke();
+    });
+    canvas.addEventListener("pointerup", () => { drawing = false; });
+    canvas.addEventListener("pointercancel", () => { drawing = false; });
+
+    // Glitch corrupto
+    const glitchBanner = document.getElementById("glitchBanner");
+    const glitchChars = "░▒▓█̷̸̶§¿?!#@*";
+    function corruptText(txt) {
+      return txt.split(" ").map((word) => {
+        if (Math.random() < 0.5) {
+          return word.split("").map((ch) => (Math.random() < 0.38 ? ch + glitchChars[Math.floor(Math.random() * glitchChars.length)] : ch)).join("");
+        }
+        return word;
+      }).join(" ");
+    }
+    function triggerGlitchWarning() {
+      const base = "CUIDADO NO ACEPTAR REGALOS DE CUALQUIER EXTRAÑO!";
+      glitchBanner.classList.add("show");
+      let ticks = 0;
+      const iv = setInterval(() => {
+        glitchBanner.textContent = corruptText(base);
+        ticks++;
+        if (ticks > 16) { clearInterval(iv); glitchBanner.textContent = base; }
+      }, 105);
+    }
+
+    const esc = (v) => String(v).replace(/[&<>"']/g, (m) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+
+    const notesWall = document.getElementById("notesWall");
+
+    async function loadLogbook() {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/bitacora?select=sender,gift,message,link,drawing_url,created_at&order=created_at.desc&limit=30`, {
+          headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
+        });
+        if (!res.ok) throw new Error();
+        const list = await res.json();
+        notesWall.innerHTML = list.length ? list.map((it) => `
+          <article class="note">
+            <div class="note-header"><strong>${esc(it.sender)}</strong><span>${esc(it.gift)}</span></div>
+            <p style="margin:0;">${esc(it.message)}</p>
+            ${it.link ? `<p style="margin:0.4rem 0 0;"><a href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">Ver enlace</a></p>` : ""}
+            ${it.drawing_url ? `<img class="note-cloud-img" src="${esc(it.drawing_url)}" alt="Dibujo en nube" />` : ""}
+          </article>`).join("") : '<p style="text-align:center;color:var(--muted);">Sin cartas aún.</p>';
+      } catch {
+        notesWall.innerHTML = '<p style="text-align:center;color:var(--muted);">No se pudo cargar la bitácora compartida.</p>';
+      }
+    }
+    loadLogbook();
+
+    document.getElementById("bdayForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const sender = isAnonymous ? "Anónimo" : (senderInput.value.trim() || "Anónimo");
+      const gift = selectedGift.value;
+      const message = document.getElementById("message").value.trim();
+      const link = document.getElementById("giftLink").value.trim();
+      const drawing = hasDrawing ? canvas.toDataURL("image/png") : "";
+      const btn = document.getElementById("submitBtn");
+      const st = document.getElementById("statusMsg");
+
+      btn.disabled = true; st.className = "status"; st.textContent = "Enviando...";
+      try {
+        const res = await fetch(FORMSPREE_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({ sender, gift, message, link, hasDrawing })
+        });
+        if (!res.ok) throw new Error();
+
+        if (document.getElementById("saveToLogbook").checked) {
+          const sbRes = await fetch(`${SUPABASE_URL}/rest/v1/bitacora`, {
+            method: "POST",
+            headers: {
+              "apikey": SUPABASE_KEY,
+              "Authorization": `Bearer ${SUPABASE_KEY}`,
+              "Content-Type": "application/json",
+              "Prefer": "return=minimal"
+            },
+            body: JSON.stringify({
+              sender,
+              gift,
+              message,
+              link: link || null,
+              drawing_url: drawing || null
+            })
+          });
+          if (!sbRes.ok) throw new Error();
+          await loadLogbook();
+        }
+
+        st.className = "status ok"; st.textContent = "¡Listo! Enviado.";
+        triggerGlitchWarning();
+        e.target.reset();
+        ctx.clearRect(0, 0, canvas.width, canvas.height); hasDrawing = false;
+      } catch {
+        st.className = "status err"; st.textContent = "Error al enviar.";
+        triggerGlitchWarning();
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
