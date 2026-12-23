@@ -1,0 +1,316 @@
+!DOCTYPE html
+html lang=es
+head
+  meta charset=UTF-8 
+  meta name=viewport content=width=device-width, initial-scale=1.0 
+  title¡Mi Cumpleaños! Déjame una carta o regalotitle
+  style
+    root {
+      --bg #fdf6f9;
+      --card #ffffff;
+      --accent #f4a6b8;
+      --accent-dark #e27d96;
+      --lilac #d8c8f2;
+      --text #4a3f46;
+      --muted #8a7b84;
+      --border #f0dde4;
+    }
+
+     { box-sizing border-box; margin 0; padding 0; }
+
+    body {
+      font-family 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background linear-gradient(135deg, #fdf6f9 0%, #f5eefa 50%, #fff4e8 100%);
+      color var(--text);
+      min-height 100vh;
+      padding 2rem 1rem 4rem;
+      display flex;
+      justify-content center;
+    }
+
+    .container {
+      width 100%;
+      max-width 600px;
+    }
+
+    header {
+      text-align center;
+      margin-bottom 1.8rem;
+    }
+
+    .badge {
+      display inline-block;
+      background var(--lilac);
+      color #463266;
+      padding 0.35rem 0.9rem;
+      border-radius 999px;
+      font-size 0.85rem;
+      font-weight 600;
+      margin-bottom 0.8rem;
+    }
+
+    h1 {
+      font-size 2rem;
+      margin-bottom 0.5rem;
+      color #3d2c36;
+    }
+
+    header p {
+      color var(--muted);
+      font-size 1rem;
+      line-height 1.5;
+    }
+
+    .card {
+      background var(--card);
+      border 2px solid var(--border);
+      border-radius 22px;
+      padding 1.6rem;
+      box-shadow 0 10px 30px rgba(210, 150, 175, 0.14);
+      margin-bottom 1.5rem;
+    }
+
+    label {
+      display block;
+      font-weight 600;
+      font-size 0.95rem;
+      margin-bottom 0.45rem;
+      margin-top 1rem;
+    }
+
+    labelfirst-of-type { margin-top 0; }
+
+    input[type=text],
+    input[type=url],
+    textarea {
+      width 100%;
+      padding 0.75rem 0.95rem;
+      border 1.5px solid var(--border);
+      border-radius 12px;
+      font-family inherit;
+      font-size 0.95rem;
+      color var(--text);
+      background #fffcfd;
+      transition border-color 0.2s;
+    }
+
+    inputfocus, textareafocus {
+      outline none;
+      border-color var(--accent-dark);
+    }
+
+    textarea {
+      min-height 130px;
+      resize vertical;
+    }
+
+    .gifts {
+      display grid;
+      grid-template-columns repeat(auto-fit, minmax(120px, 1fr));
+      gap 0.6rem;
+      margin-top 0.3rem;
+    }
+
+    .gift-option {
+      border 1.5px solid var(--border);
+      background #fffcfd;
+      border-radius 12px;
+      padding 0.65rem 0.5rem;
+      text-align center;
+      cursor pointer;
+      font-size 0.88rem;
+      transition all 0.2s;
+      user-select none;
+    }
+
+    .gift-option span {
+      display block;
+      font-size 1.4rem;
+      margin-bottom 0.25rem;
+    }
+
+    .gift-option.active {
+      border-color var(--accent-dark);
+      background #fdeef3;
+      font-weight 600;
+      transform translateY(-2px);
+    }
+
+    button[type=submit] {
+      width 100%;
+      margin-top 1.4rem;
+      padding 0.85rem;
+      border none;
+      border-radius 14px;
+      background linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color #fff;
+      font-size 1rem;
+      font-weight 700;
+      cursor pointer;
+      transition transform 0.15s, opacity 0.2s;
+    }
+
+    button[type=submit]hover {
+      opacity 0.94;
+      transform translateY(-1px);
+    }
+
+    .status {
+      margin-top 0.9rem;
+      text-align center;
+      font-size 0.92rem;
+      font-weight 600;
+      min-height 1.2rem;
+    }
+
+    .status.ok { color #2f855a; }
+    .status.err { color #c53030; }
+
+    .wall-title {
+      font-size 1.15rem;
+      margin-bottom 0.8rem;
+      text-align center;
+    }
+
+    .note {
+      background #fffcfd;
+      border 1px solid var(--border);
+      border-radius 14px;
+      padding 0.9rem 1rem;
+      margin-bottom 0.75rem;
+    }
+
+    .note-header {
+      display flex;
+      justify-content space-between;
+      font-size 0.85rem;
+      color var(--muted);
+      margin-bottom 0.35rem;
+    }
+
+    .note p { font-size 0.95rem; line-height 1.45; }
+
+    footer {
+      text-align center;
+      color var(--muted);
+      font-size 0.82rem;
+      margin-top 1rem;
+    }
+  style
+head
+body
+  div class=container
+    header
+      div class=badge🎂 Especial de Cumpleañosdiv
+      h1¡Es mi cumple!h1
+      pDéjame una cartita, un buen deseo o un regalito simbólico. Lo voy a guardar con mucho cariño.p
+    header
+
+    div class=card
+      form id=bdayForm
+        label for=senderTu nombre o apodo (opcional)label
+        input type=text id=sender name=sender maxlength=40 placeholder=Ej. Tu amigo secreto 
+
+        labelElige un regalitolabel
+        div class=gifts id=giftGrid
+          div class=gift-option active data-gift=💌 Solo cartaspan💌spanSolo cartadiv
+          div class=gift-option data-gift=🎵 Una canciónspan🎵spanUna cancióndiv
+          div class=gift-option data-gift=☕ Un caféspan☕spanUn cafédiv
+          div class=gift-option data-gift=🎨 Un dibujospan🎨spanUn dibujodiv
+          div class=gift-option data-gift=🍰 Un pastelitospan🍰spanUn pastelitodiv
+          div class=gift-option data-gift=🎮 Una partidaspan🎮spanUna partidadiv
+        div
+        input type=hidden id=selectedGift name=gift value=💌 Solo carta 
+
+        label for=messageTu carta o mensaje label
+        textarea id=message name=message maxlength=800 required placeholder=Escribe aquí lo que me quieras decir...textarea
+
+        label for=giftLinkLink de canción, dibujo o regalo (opcional)label
+        input type=url id=giftLink name=giftLink placeholder=https... 
+
+        button type=submit id=submitBtnEnviar carta y regalobutton
+        div class=status id=statusMsgdiv
+      form
+    div
+
+    div class=card id=previewCard style=display none;
+      div class=wall-titleTus mensajes enviados (vista previa)div
+      div id=notesWalldiv
+    div
+
+    footerHecho con cariño para mi cumpleaños ✨footer
+  div
+
+  script
+    const FORMSPREE_URL = httpsformspree.iofmzegkadl;
+
+    const giftOptions = document.querySelectorAll(.gift-option);
+    const selectedGiftInput = document.getElementById(selectedGift);
+    const form = document.getElementById(bdayForm);
+    const statusMsg = document.getElementById(statusMsg);
+    const submitBtn = document.getElementById(submitBtn);
+    const previewCard = document.getElementById(previewCard);
+    const notesWall = document.getElementById(notesWall);
+
+    giftOptions.forEach(opt = {
+      opt.addEventListener(click, () = {
+        giftOptions.forEach(o = o.classList.remove(active));
+        opt.classList.add(active);
+        selectedGiftInput.value = opt.dataset.gift;
+      });
+    });
+
+    function addPreviewNote(sender, gift, message, link) {
+      previewCard.style.display = block;
+      const note = document.createElement(div);
+      note.className = note;
+      const safeLink = link && ^httpsi.test(link)  link  ;
+      const linkHtml = safeLink  `bra href=${safeLink} target=_blank rel=noopenerVer enlace ↗a`  ;
+      note.innerHTML = `
+        div class=note-header
+          strong${sender.replace(g, &lt;)  Anónimo}strong
+          span${gift}span
+        div
+        p${message.replace(g, &lt;)}${linkHtml}p
+      `;
+      notesWall.prepend(note);
+    }
+
+    form.addEventListener(submit, async (e) = {
+      e.preventDefault();
+      const sender = document.getElementById(sender).value.trim()  Anónimo;
+      const gift = selectedGiftInput.value;
+      const message = document.getElementById(message).value.trim();
+      const giftLink = document.getElementById(giftLink).value.trim();
+
+      if (!message) return;
+
+      submitBtn.disabled = true;
+      statusMsg.className = status;
+      statusMsg.textContent = Enviando...;
+
+      try {
+        const res = await fetch(FORMSPREE_URL, {
+          method POST,
+          headers { Accept applicationjson, Content-Type applicationjson },
+          body JSON.stringify({ sender, gift, message, giftLink })
+        });
+        if (!res.ok) throw new Error(Error al enviar);
+
+        addPreviewNote(sender, gift, message, giftLink);
+        statusMsg.className = status ok;
+        statusMsg.textContent = ¡Gracias! Tu carta y regalo fueron enviados.;
+        form.reset();
+        giftOptions.forEach(o = o.classList.remove(active));
+        giftOptions[0].classList.add(active);
+        selectedGiftInput.value = 💌 Solo carta;
+      } catch (err) {
+        statusMsg.className = status err;
+        statusMsg.textContent = Ups, no se pudo enviar. Intenta de nuevo.;
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  script
+body
+html
