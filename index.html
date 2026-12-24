@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Chuchito! · Diario de Bitácora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@0,600;1,500&family=Patrick+Hand&family=Lilita+One&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #171b26;
+      --paper: #efe9dc;
+      --card: #f7f3ea;
+      --ink: #1b1918;
+      --muted: #5a534c;
+      --line: #1b1918;
+      --accent: #d8c8ae;
+      --accent-2: #e7b89a;
+      --mint: #cdd9cf;
+      --overlay-bg: rgba(16, 18, 28, 0.92);
+      --flame-glow: rgba(255, 198, 92, 0.35);
+      --tree-shadow: rgba(9, 12, 18, 0.55);
+    }
+
+    body.night {
+      --bg: #0c0e16;
+      --paper: #19191f;
+      --card: #22222b;
+      --ink: #efeae2;
+      --muted: #b3aba0;
+      --line: #e5ddd0;
+      --accent: #3a3347;
+      --accent-2: #5c3c42;
+      --mint: #293b36;
+      --overlay-bg: rgba(6, 7, 12, 0.96);
+      --flame-glow: rgba(255, 186, 74, 0.55);
+      --tree-shadow: rgba(0, 0, 0, 0.68);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Patrick Hand", cursive, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.5s ease, color 0.35s ease;
+    }
+
+    @media (pointer: fine) {
+      body, button, a, input, textarea, [role="button"] {
+        cursor: none !important;
+      }
+      body.modal-cursor-lock,
+      body.modal-cursor-lock .numet-modal,
+      body.modal-cursor-lock .julieta-modal,
+      body.modal-cursor-lock .dimensions-modal,
+      body.modal-cursor-lock .glitch-takeover-overlay {
+        cursor: auto !important;
+      }
+      body.modal-cursor-lock button,
+      body.modal-cursor-lock a,
+      body.modal-cursor-lock [role="button"] {
+        cursor: pointer !important;
+      }
+    }
+
+    /* Fondo de parque ilustrado + estrellas fugaces */
+    .park-sky-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 78% 16%, rgba(255, 232, 178, 0.14), transparent 28%),
+        linear-gradient(180deg, #121726 0%, #1d2638 48%, #243335 76%, #18241d 100%);
+    }
+    .shooting-stars-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .park-scene-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .park-canopy-left { transform-origin: 0% 70%; animation: parkBreezeLeft 11s ease-in-out infinite; }
+    .park-canopy-right { transform-origin: 100% 70%; animation: parkBreezeRight 12.5s ease-in-out infinite; }
+    @keyframes parkBreezeLeft { 0%, 100% { transform: rotate(-1.2deg) translateX(0); } 50% { transform: rotate(2deg) translateX(8px); } }
+    @keyframes parkBreezeRight { 0%, 100% { transform: rotate(1.3deg) translateX(0); } 50% { transform: rotate(-2.1deg) translateX(-8px); } }
+
+    /* Capa de stickers en los márgenes */
+    .stickers-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .sticker {
+      position: absolute;
+      width: var(--size, 74px);
+      height: auto;
+      opacity: 0.92;
+      filter:
+        drop-shadow(0 0 0 #faf7f0) drop-shadow(2px 0 0 #faf7f0) drop-shadow(-2px 0 0 #faf7f0)
+        drop-shadow(0 2px 0 #faf7f0) drop-shadow(0 -2px 0 #faf7f0) drop-shadow(3px 5px 0 rgba(10, 12, 18, 0.35));
+      transform: rotate(var(--rot, 0deg));
+      animation: stickerFloat var(--dur, 7s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+    @keyframes stickerFloat {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-8px) rotate(calc(var(--rot, 0deg) + 3deg)); }
+    }
+    @media (max-width: 980px) { .sticker { --size: 54px; opacity: 0.72; } }
+    @media (max-width: 640px) { .stickers-layer { display: none; } }
+
+    /* Pétalo rosa secreto clickable */
+    .sticker-petal-btn {
+      pointer-events: auto;
+      background: transparent;
+      border: none;
+      padding: 0;
+      position: fixed;
+      right: 10.5%;
+      bottom: 14%;
+      width: 68px;
+      height: 68px;
+      z-index: 4;
+      filter:
+        drop-shadow(0 0 0 #faf7f0) drop-shadow(2px 0 0 #faf7f0) drop-shadow(-2px 0 0 #faf7f0)
+        drop-shadow(0 2px 0 #faf7f0) drop-shadow(0 -2px 0 #faf7f0) drop-shadow(3px 5px 0 rgba(10, 12, 18, 0.35));
+      animation: petalPulse 2.8s ease-in-out infinite;
+      transition: transform 0.2s ease;
+    }
+    .sticker-petal-btn:hover { transform: scale(1.16) rotate(-8deg); }
+    @keyframes petalPulse {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-7px) rotate(6deg); }
+    }
+    @media (max-width: 640px) { .sticker-petal-btn { right: 5%; bottom: 5%; width: 54px; height: 54px; } }
+
+    /* Cursores personalizados */
+    .magic-wand-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 56px;
+      height: 56px;
+      pointer-events: none;
+      z-index: 12120;
+      display: none;
+      transform: translate(-12px, -10px);
+      filter: drop-shadow(0 0 8px rgba(255, 214, 102, 0.85));
+      transition: opacity 0.12s ease;
+    }
+    @media (pointer: fine) { .magic-wand-cursor.show { display: block; } }
+    .wand-star-spin { transform-box: fill-box; transform-origin: center; animation: wandStarPulse 1.4s ease-in-out infinite; }
+    @keyframes wandStarPulse { 0%, 100% { transform: scale(0.95) rotate(-8deg); } 50% { transform: scale(1.2) rotate(12deg); } }
+
+    .pencil-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+      z-index: 12121;
+      display: none;
+      transform: translate(-4px, -30px);
+      filter: drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.45));
+    }
+    @media (pointer: fine) { .pencil-cursor.show { display: block; } }
+
+    body.modal-cursor-lock .magic-wand-cursor,
+    body.modal-cursor-lock .pencil-cursor,
+    body.modal-cursor-lock .loupe-lens {
+      display: none !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    /* Modal cute de Julieta */
+    .julieta-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 12200;
+      display: none;
+      place-items: center;
+      padding: 1rem;
+      background: rgba(16, 14, 24, 0.82);
+      backdrop-filter: blur(5px);
+    }
+    .julieta-modal.open { display: grid; animation: julietaFadeIn 0.28s ease-out; }
+    @keyframes julietaFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .julieta-card {
+      position: relative;
+      width: min(470px, 94vw);
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: #fff6f9;
+      color: #241922;
+      border: 3.5px solid #1b1918;
+      box-shadow: 10px 10px 0 #f3b6cc, 14px 14px 0 #1b1918;
+      padding: 1.35rem 1.2rem 1.4rem;
+      text-align: center;
+      animation: julietaPop 0.45s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+    @keyframes julietaPop {
+      0% { transform: scale(0.55) rotate(-6deg); opacity: 0; }
+      70% { transform: scale(1.04) rotate(1.5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .julieta-sparkles { font-size: 1.4rem; letter-spacing: 0.35rem; animation: sparkleFloat 1.6s ease-in-out infinite; }
+    @keyframes sparkleFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .julieta-title {
+      font-family: "Lilita One", cursive;
+      font-size: clamp(1.45rem, 4.8vw, 2.05rem);
+      line-height: 1.12;
+      color: #b83b6a;
+      text-shadow: 2px 2px 0 #ffe3ec;
+      margin: 0.35rem 0 0.85rem;
+    }
+    .julieta-photo-wrap {
+      position: relative;
+      border: 3px solid #1b1918;
+      background: #faf7f0;
+      padding: 0.45rem;
+      box-shadow: 5px 5px 0 #e7b89a;
+      transform: rotate(-1.2deg);
+    }
+    .julieta-photo-wrap img { width: 100%; max-height: 52dvh; object-fit: contain; display: block; }
+    .julieta-close-btn {
+      margin-top: 1rem;
+      font-family: "Oswald", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 1rem;
+      padding: 0.5rem 1.3rem;
+      border: 2.5px solid #1b1918;
+      background: #f8c8dc;
+      color: #1b1918;
+      box-shadow: 3px 3px 0 #1b1918;
+    }
+
+    body.glitch-takeover { overflow: hidden; }
+    body.glitch-takeover .wrap { filter: contrast(2.3) saturate(0.2) invert(0.92); }
+
+    /* Portada nueva: DIARIO DE BITÁCORA */
+    .welcome-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: var(--overlay-bg);
+      backdrop-filter: blur(6px);
+      transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+    }
+    .welcome-gate.hide {
+      opacity: 0;
+      transform: translateY(-14px);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .intro-card {
+      width: min(560px, 95vw);
+      background: var(--paper);
+      color: var(--ink);
+      border: 3.5px solid var(--line);
+      box-shadow: 12px 12px 0 var(--line);
+      padding: 2rem 1.4rem 1.85rem;
+      text-align: center;
+    }
+    .intro-kicker {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: clamp(1.05rem, 2.8vw, 1.35rem);
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 0.45rem;
+    }
+    .intro-title {
+      font-family: "Lilita One", cursive;
+      font-size: clamp(2.3rem, 7.8vw, 3.85rem);
+      line-height: 1.04;
+      letter-spacing: 0.05em;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.12rem;
+    }
+    .title-line {
+      display: inline-flex;
+      align-items: flex-end;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .title-de {
+      font-family: "Oswald", sans-serif;
+      font-size: 0.44em;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin: 0.05rem 0 0.08rem;
+      line-height: 1;
+    }
+    .star-i {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      width: 0.36em;
+      position: relative;
+      vertical-align: bottom;
+    }
+    .star-dot {
+      width: 0.34em;
+      height: 0.34em;
+      margin-bottom: -0.04em;
+      animation: starTwinkle 1.7s ease-in-out infinite;
+    }
+    .star-dot.alt { animation-delay: 0.65s; }
+    .i-stem { display: block; line-height: 0.92; }
+    @keyframes starTwinkle {
+      0%, 100% { transform: scale(0.88) rotate(-12deg); filter: drop-shadow(0 0 2px #ffcf56); }
+      50% { transform: scale(1.24) rotate(16deg); filter: drop-shadow(0 0 8px #ffe699); }
+    }
+
+    .cover-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; align-items: center; margin-top: 1.65rem; }
+    .enter-gate-btn, .news-gate-btn {
+      font-family: "Oswald", sans-serif;
+      font-size: 1.12rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.72rem 1.45rem;
+      border: 3px solid #1b1918;
+      color: #1b1918;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 4px 4px 0 #1b1918;
+      transition: transform 0.14s ease;
+    }
+    .enter-gate-btn { background: #cdd9cf; }
+    .news-gate-btn { background: #e7b89a; }
+    .enter-gate-btn:hover, .news-gate-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #1b1918; }
+
+    .bang-anim { display: inline-block; font-family: "Lilita One", cursive; font-size: 1.25rem; color: #9e2a4b; animation: bangBounce 0.85s ease-in-out infinite; }
+    @keyframes bangBounce { 0%, 100% { transform: translateY(0) scale(1) rotate(-6deg); } 50% { transform: translateY(-5px) scale(1.28) rotate(8deg); } }
+
+    /* Ventana aparte de celebración Happy Birthday */
+    .birthday-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(10, 12, 20, 0.9);
+      backdrop-filter: blur(5px);
+    }
+    .birthday-modal.open { display: flex; }
+    .birthday-modal-card {
+      width: min(760px, 96vw);
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: var(--paper);
+      border: 3.5px solid var(--line);
+      box-shadow: 11px 11px 0 var(--line);
+      padding: 1rem;
+    }
+    .birthday-modal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.8rem;
+    }
+    .birthday-modal-heading {
+      font-family: "Oswald", sans-serif;
+      text-transform: uppercase;
+      font-size: 1.2rem;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .news-modal { position: fixed; inset: 0; z-index: 12050; display: none; align-items: center; justify-content: center; padding: 1rem; background: rgba(10, 10, 12, 0.88); backdrop-filter: blur(4px); }
+    .news-modal.open { display: flex; }
+    .news-modal-card { width: min(560px, 95vw); max-height: 92vh; overflow: auto; background: var(--paper); border: 3px solid var(--line); box-shadow: 10px 10px 0 var(--line); padding: 1rem; }
+    .news-modal-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.65rem; }
+    .news-modal-title { font-family: "Oswald", sans-serif; text-transform: uppercase; font-size: 1.35rem; margin: 0; display: flex; align-items: center; gap: 0.4rem; }
+    .cover-frame { position: relative; background: #e6dfd2; border: 3px solid var(--line); padding: 0.45rem; }
+    .cover-frame img { width: 100%; max-height: 58vh; object-fit: contain; display: block; touch-action: none; user-select: none; }
+    .news-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.75rem; align-items: center; }
+
+    .loupe-lens { position: fixed; width: 240px; height: 240px; pointer-events: none; z-index: 12100; display: none; transform: translate(-130px, -130px); }
+    .loupe-lens.active { display: block; }
+    .loupe-lens canvas { position: absolute; left: 10px; top: 10px; width: 240px; height: 240px; border-radius: 50%; clip-path: circle(104px at 120px 120px); box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.25); }
+    .loupe-frame-svg { position: absolute; left: -10px; top: -10px; width: 300px; height: 300px; overflow: visible; filter: drop-shadow(5px 7px 0 rgba(0, 0, 0, 0.45)); }
+
+    .wrap { position: relative; z-index: 2; max-width: 780px; margin: 0 auto; padding: 1.2rem 1rem 3rem; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; }
+
+    .pill-btn, .pill-link { font-family: "Patrick Hand", cursive; font-size: 1.05rem; padding: 0.4rem 0.9rem; border: 2.5px solid var(--line); background: var(--paper); color: var(--ink); text-decoration: none; box-shadow: 3px 3px 0 var(--line); display: inline-flex; align-items: center; gap: 0.35rem; }
+    .pill-btn:active, .pill-link:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--line); }
+    .pill-btn.active { background: var(--accent); box-shadow: 3px 3px 0 var(--line); }
+    .pill-btn.danger { background: #f2c6c2; color: #1b1918; }
+
+    .music-bar { display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem; align-items: center; background: var(--paper); border: 3px solid var(--line); padding: 0.7rem 0.95rem; box-shadow: 5px 5px 0 var(--line); margin-bottom: 1.15rem; }
+    .play-btn { font-family: "Oswald", sans-serif; font-size: 0.95rem; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.45rem 0.85rem; border: 2.5px solid var(--line); background: var(--accent); color: var(--ink); box-shadow: 2px 2px 0 var(--line); }
+    .track-meta { min-width: 0; }
+    .track-title { font-size: 1.08rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-sub { font-size: 0.88rem; color: var(--muted); }
+    .seek-wrap { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.28rem; }
+    input[type="range"].seek-bar { flex: 1; accent-color: var(--line); height: 6px; }
+    .time-label { font-family: monospace; font-size: 0.84rem; color: var(--muted); white-space: nowrap; }
+
+    header.hero { position: relative; background: var(--paper); border: 3px solid var(--line); padding: 1.35rem 1rem 1.25rem; box-shadow: 6px 6px 0 var(--line); margin-bottom: 0; overflow: hidden; }
+    header.hero::before { content: ""; position: absolute; inset: -15%; pointer-events: none; background: radial-gradient(circle at 50% 72%, var(--flame-glow), transparent 52%); animation: heroGlowPulse 3.4s ease-in-out infinite; transition: opacity 0.45s ease; }
+    header.hero.candle-out::before { opacity: 0; }
+    .fireworks-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+    .cake-hero { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+    .hero-header-stack { position: relative; width: min(560px, 96vw); min-height: 158px; display: grid; place-items: center; }
+    .greeting-group {
+      grid-area: 1 / 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      animation: greetingFloat 3.6s ease-in-out infinite;
+    }
+    .cake-hero.blown .greeting-group { opacity: 0; transform: translateY(-10px) scale(0.95); pointer-events: none; animation: none; }
+    .arc-svg { width: 100%; height: 84px; overflow: visible; display: block; }
+    .happy-arc-text {
+      font-family: "Lilita One", cursive;
+      font-size: 37px;
+      fill: #211e1a;
+      letter-spacing: 0.05em;
+      filter: drop-shadow(0 2px 0 #dfc99e);
+    }
+    .chuchito-sketch-text {
+      margin-top: -0.35rem;
+      font-family: "Lilita One", cursive;
+      font-size: clamp(3.1rem, 10.5vw, 4.9rem);
+      line-height: 0.96;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #211e1a;
+      text-shadow: 0 4px 0 #dfc99e, 3px 5px 0 rgba(27, 25, 24, 0.14);
+      animation: chuchitoBounce 2.2s ease-in-out infinite;
+    }
+    @keyframes greetingFloat {
+      0%, 100% { transform: translateY(0px) rotate(-0.6deg); }
+      50% { transform: translateY(-5px) rotate(0.6deg); }
+    }
+    @keyframes chuchitoBounce {
+      0%, 100% { transform: scale(1) rotate(-1.6deg); }
+      50% { transform: scale(1.055) rotate(1.6deg); }
+    }
+
+    .twenty-two-banner {
+      grid-area: 1 / 1;
+      opacity: 0;
+      transform: scale(0.75);
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      font-family: "Lilita One", cursive;
+      font-size: clamp(3.4rem, 11vw, 5.4rem);
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: #211e1a;
+      text-shadow: 0 4px 0 #dfc99e, 4px 6px 0 rgba(27, 25, 24, 0.16);
+      text-align: center;
+    }
+    .cake-hero.blown .twenty-two-banner {
+      opacity: 1;
+      transform: scale(1);
+      animation: bannerCelebrate 0.9s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+    @keyframes bannerCelebrate {
+      0% { transform: scale(0.55) rotate(-6deg); }
+      60% { transform: scale(1.12) rotate(3deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    body.night .happy-arc-text, body.night .chuchito-sketch-text, body.night .twenty-two-banner { fill: var(--ink); color: var(--ink); text-shadow: none; filter: none; }
+
+    .cake-svg { width: min(350px, 88vw); height: auto; display: block; margin: 0.05rem auto 0; overflow: visible; }
+    .candle-trigger { outline: none !important; border: none !important; background: transparent !important; box-shadow: none !important; -webkit-tap-highlight-color: transparent; }
+    .candle-trigger:hover .flame-group { transform: scale(1.12); }
+    .flame-group { transform-box: fill-box; transform-origin: 50% 92%; animation: flameFlicker 1.15s ease-in-out infinite; transition: opacity 0.35s ease, transform 0.25s ease; }
+    .flame-halo { transform-box: fill-box; transform-origin: 50% 50%; animation: haloPulse 1.8s ease-in-out infinite; transition: opacity 0.35s ease; }
+    .candle-rays line { transform-box: fill-box; transform-origin: center; animation: rayPulse 2.1s ease-in-out infinite; transition: opacity 0.35s ease; }
+    .smoke-puff { opacity: 0; fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-linecap: round; }
+    .cake-hero.blown .flame-group, .cake-hero.blown .flame-halo, .cake-hero.blown .candle-rays { opacity: 0; animation: none; }
+    .cake-hero.blown .smoke-puff { animation: smokeRise 1.6s ease-out forwards; }
+    .hero-caption { max-width: 490px; margin: 0.25rem auto 0; font-size: clamp(1.14rem, 3.2vw, 1.4rem); line-height: 1.2; color: var(--ink); text-align: center; }
+
+    @keyframes smokeRise { 0% { opacity: 0.85; transform: translateY(0) scale(0.8); } 100% { opacity: 0; transform: translateY(-28px) scale(1.35); } }
+    @keyframes flameFlicker { 0%, 100% { transform: rotate(-2.5deg) scale(1, 1); } 25% { transform: rotate(3deg) scale(0.95, 1.08); } 55% { transform: rotate(-1.5deg) scale(1.04, 0.96); } 80% { transform: rotate(2.2deg) scale(0.97, 1.05); } }
+    @keyframes haloPulse { 0%, 100% { opacity: 0.45; transform: scale(0.92); } 50% { opacity: 0.95; transform: scale(1.18); } }
+    @keyframes rayPulse { 0%, 100% { opacity: 0.45; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.08); } }
+    @keyframes heroGlowPulse { 0%, 100% { opacity: 0.55; transform: scale(0.96); } 50% { opacity: 1; transform: scale(1.04); } }
+
+    .panel { background: var(--paper); border: 3px solid var(--line); padding: 1.35rem; box-shadow: 6px 6px 0 var(--line); margin-bottom: 1.4rem; }
+
+    .letter-panel {
+      position: relative;
+      outline: 2px solid rgba(27, 25, 24, 0.28);
+      outline-offset: -10px;
+      background:
+        linear-gradient(90deg, transparent 40px, rgba(164, 72, 68, 0.28) 40px, rgba(164, 72, 68, 0.28) 42px, transparent 42px),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 33px, rgba(27, 25, 24, 0.085) 33px, rgba(27, 25, 24, 0.085) 34px),
+        var(--card);
+      padding: 1.75rem 1.55rem 1.6rem 3.35rem;
+    }
+    .letter-stamp { position: absolute; top: 0.95rem; right: 1.05rem; padding: 0.25rem 0.7rem; border: 2px dashed var(--line); border-radius: 6px; transform: rotate(5deg); font-family: "Playfair Display", serif; font-style: italic; font-size: 0.92rem; color: var(--muted); background: rgba(255, 255, 255, 0.45); pointer-events: none; }
+    .letter-salutation { font-family: "Playfair Display", serif; font-style: italic; font-size: 1.42rem; margin: 0 0 0.55rem; color: var(--ink); }
+    .letter-signoff { margin-top: 0.75rem; font-family: "Playfair Display", serif; font-style: italic; font-size: 1.12rem; color: var(--muted); }
+    .letter-panel textarea#message { background: rgba(250, 247, 240, 0.78); border-style: dashed; line-height: 1.55; }
+
+    .row-mode, .gifts, .palette { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    label { display: block; font-size: 1.18rem; margin: 0.85rem 0 0.3rem; }
+    input[type="text"], input[type="url"], textarea { width: 100%; font-family: "Patrick Hand", cursive; font-size: 1.18rem; color: var(--ink); background: var(--card); border: 2.5px solid var(--line); padding: 0.62rem 0.82rem; }
+    .mode-btn, .gift-option { font-family: "Patrick Hand", cursive; font-size: 1.1rem; padding: 0.45rem 0.88rem; border: 2.5px solid var(--line); background: var(--card); color: var(--ink); }
+    .mode-btn.active, .gift-option.active { background: var(--accent); box-shadow: 3px 3px 0 var(--line); }
+
+    .gift-option .emoji { display: inline-block; animation: emojiBob 2.2s ease-in-out infinite; }
+    @keyframes emojiBob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(-6deg); } }
+
+    .draw-toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.55rem; }
+    .size-wrap { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 1rem; color: var(--muted); }
+    input[type="range"].brush-size { width: 88px; accent-color: var(--line); }
+    .cloud-canvas-wrap { background: #faf7f0; border: 2.5px dashed var(--line); padding: 0.45rem; box-shadow: 4px 4px 0 var(--line); }
+    canvas#drawPad { width: 100%; height: 190px; display: block; touch-action: none; background: #faf7f0; }
+    .swatch { width: 28px; height: 28px; border-radius: 50%; border: 2.5px solid var(--line); }
+    .swatch.active { transform: scale(1.16); box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--line); }
+
+    .draw-modal { position: fixed; inset: 0; z-index: 12150; display: none; align-items: center; justify-content: center; padding: 0.9rem; background: rgba(12, 11, 13, 0.85); backdrop-filter: blur(3px); }
+    .draw-modal.open { display: flex; }
+    .draw-modal-card { width: min(960px, 98vw); max-height: 95vh; display: flex; flex-direction: column; gap: 0.65rem; background: var(--paper); border: 3px solid var(--line); box-shadow: 10px 10px 0 var(--line); padding: 0.95rem; }
+    .draw-modal-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .draw-modal-title { font-family: "Oswald", sans-serif; text-transform: uppercase; font-size: 1.35rem; margin: 0; }
+    .draw-modal-canvas-wrap { flex: 1; min-height: 300px; background: #faf7f0; border: 2.5px dashed var(--line); overflow: hidden; }
+    canvas#drawPadExpanded { width: 100%; height: min(62vh, 520px); display: block; touch-action: none; background: #faf7f0; }
+
+    .consent-box { margin-top: 1rem; padding: 0.8rem 0.95rem; border: 2.5px solid var(--line); background: var(--mint); color: var(--ink); }
+    .consent-box label { margin: 0; display: flex; gap: 0.55rem; align-items: flex-start; }
+    .consent-note { display: block; font-size: 0.96rem; opacity: 0.9; }
+    .submit-btn { margin-top: 1.05rem; width: 100%; font-family: "Oswald", sans-serif; letter-spacing: 0.06em; text-transform: uppercase; font-size: 1.35rem; padding: 0.68rem 1rem; border: 3px solid var(--line); background: var(--accent-2); color: #1b1918; box-shadow: 5px 5px 0 var(--line); }
+    .status { margin-top: 0.7rem; font-size: 1.15rem; text-align: center; }
+    .status.ok { color: #1b7a4b; }
+    .status.err { color: #c0392b; }
+
+    .glitch-takeover-overlay { position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 12180; display: none; place-items: center; padding: 1.5rem; overflow: hidden; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.06) 0 2px, rgba(8, 8, 10, 0.96) 2px 6px); backdrop-filter: blur(3px); }
+    .glitch-takeover-overlay.show { display: grid; }
+    .glitch-takeover-box { width: min(780px, 94vw); max-height: 88dvh; overflow-y: auto; text-align: center; padding: 1.5rem 1.2rem; border: 3px solid #f2ece1; background: #121215; box-shadow: 10px 10px 0 #8a7f70; animation: glitchBoxShake 0.14s infinite; }
+    @keyframes glitchBoxShake { 0% { transform: translate(0, 0) skewX(0deg); } 25% { transform: translate(-4px, 2px) skewX(-2deg); } 50% { transform: translate(4px, -2px) skewX(2deg); } 75% { transform: translate(-2px, -3px) skewX(-1deg); } 100% { transform: translate(0, 0) skewX(0deg); } }
+    .glitch-giant-msg { font-family: "Oswald", sans-serif; font-size: clamp(2rem, 6.8vw, 4.2rem); line-height: 1.05; color: #f6f1e7; text-transform: uppercase; margin: 0; }
+    .glitch-sub-msg { margin-top: 0.8rem; font-family: monospace; color: #d8c8ae; letter-spacing: 0.1em; }
+    .glitch-actions { margin-top: 1.2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; }
+    .glitch-close-btn { font-family: monospace; padding: 0.5rem 1.1rem; border: 2px solid #f6f1e7; background: #222; color: #fff; }
+    .glitch-secret-btn { font-family: monospace; font-weight: 700; letter-spacing: 0.14em; padding: 0.52rem 1.15rem; border: 2px solid #d46aff; background: #1b0b24; color: #f4d6ff; box-shadow: 0 0 12px rgba(176, 59, 255, 0.55); animation: secretBtnPulse 0.9s steps(2, end) infinite; }
+    @keyframes secretBtnPulse { 0% { transform: translate(0, 0); filter: hue-rotate(0deg); } 50% { transform: translate(-2px, 1px); filter: hue-rotate(25deg); } 100% { transform: translate(2px, -1px); filter: hue-rotate(-18deg); } }
+
+    .dimensions-modal { position: fixed; inset: 0; z-index: 12300; display: none; place-items: center; padding: 1rem; background: rgba(3, 2, 6, 0.94); backdrop-filter: contrast(1.4) blur(4px); }
+    .dimensions-modal.open { display: grid; animation: dimOverlayFlicker 0.22s steps(2, end) 2; }
+    @keyframes dimOverlayFlicker { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+    .dimensions-card { position: relative; width: min(520px, 95vw); max-height: 92dvh; overflow-y: auto; background: #0b090f; color: #efe4ff; border: 3px solid #9d4edd; box-shadow: 0 0 28px rgba(157, 78, 221, 0.55), 8px 8px 0 #1f0d2b; padding: 1.35rem 1.2rem 1.4rem; text-align: center; animation: eerieJitter 0.16s infinite; }
+    @keyframes eerieJitter { 0% { transform: translate(0, 0) skewX(0deg); } 25% { transform: translate(-3px, 1px) skewX(-2.2deg); } 50% { transform: translate(3px, -2px) skewX(2.4deg); } 75% { transform: translate(-2px, -1px) skewX(-1.2deg); } 100% { transform: translate(0, 0) skewX(0deg); } }
+    .dimensions-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 4px); mix-blend-mode: screen; }
+    .dimensions-title { font-family: "Oswald", sans-serif; font-size: clamp(1.35rem, 4.6vw, 2.05rem); line-height: 1.12; letter-spacing: 0.06em; color: #e2b6ff; text-shadow: -2px 0 #ff2a85, 2px 0 #26f7fd; margin: 0 0 0.9rem; }
+    .dimensions-photo-wrap { position: relative; border: 2.5px solid #c77dff; background: #050407; padding: 0.4rem; animation: eeriePhotoPulse 1.8s ease-in-out infinite; }
+    @keyframes eeriePhotoPulse { 0%, 100% { filter: contrast(1.15) saturate(1.1); } 50% { filter: contrast(1.55) saturate(1.5) hue-rotate(-14deg); } }
+    .dimensions-photo-wrap img { width: 100%; max-height: 55dvh; object-fit: contain; display: block; }
+    .dimensions-close-btn { position: relative; z-index: 1; margin-top: 1rem; font-family: monospace; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.52rem 1.25rem; border: 2px solid #e2b6ff; background: #191024; color: #fff; }
+
+    .numet-modal { position: fixed; inset: 0; z-index: 12500; display: none; place-items: center; padding: 1rem; background: rgba(5, 4, 9, 0.94); backdrop-filter: contrast(1.35) blur(4px); }
+    .numet-modal.open { display: grid; animation: dimOverlayFlicker 0.22s steps(2, end) 2; }
+    .numet-card { position: relative; width: min(500px, 95vw); max-height: 92dvh; overflow-y: auto; background: #09080d; color: #f5eaff; border: 3px solid #c77dff; box-shadow: 0 0 26px rgba(199, 125, 255, 0.45), 8px 8px 0 #1b1126; padding: 1.3rem 1.2rem 1.35rem; text-align: center; animation: eerieJitter 0.18s infinite; }
+    .numet-title { font-family: "Oswald", sans-serif; font-size: clamp(1.3rem, 4.4vw, 1.95rem); line-height: 1.12; letter-spacing: 0.05em; color: #f0d4ff; text-shadow: -2px 0 #ff2a85, 2px 0 #26f7fd; margin: 0 0 0.85rem; }
+    .numet-photo-wrap { border: 2.5px solid #e2b6ff; background: #000; padding: 0.35rem; }
+    .numet-photo-wrap img { width: 100%; max-height: 55dvh; object-fit: contain; display: block; }
+    .numet-close-btn { margin-top: 1rem; font-family: monospace; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.5rem 1.25rem; border: 2px solid #e2b6ff; background: #191024; color: #fff; }
+
+    .notes-wall { display: grid; gap: 0.9rem; }
+    .note { background: var(--card); border: 2.5px solid var(--line); padding: 0.95rem 1.05rem; box-shadow: 4px 4px 0 var(--line); }
+    .note-header { display: flex; justify-content: space-between; gap: 0.5rem; border-bottom: 1.5px dashed rgba(120, 120, 150, 0.5); padding-bottom: 0.35rem; margin-bottom: 0.45rem; }
+    .note-cloud-img { margin-top: 0.65rem; max-width: 100%; border: 2px solid var(--line); background: #faf7f0; padding: 0.25rem; }
+    .note-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; padding-top: 0.5rem; border-top: 1.5px dashed rgba(120, 120, 150, 0.38); }
+    .like-btn { font-family: "Patrick Hand", cursive; font-size: 1.02rem; padding: 0.25rem 0.7rem; border: 2px solid var(--line); background: var(--paper); color: var(--ink); box-shadow: 2px 2px 0 var(--line); transition: transform 0.14s ease; }
+    .like-btn:active { transform: scale(0.92); }
+    .like-btn.liked { background: var(--accent-2); }
+    .comments-box { margin-top: 0.65rem; padding-left: 0.7rem; border-left: 2.5px solid var(--accent); display: grid; gap: 0.4rem; }
+    .comment-item { font-size: 0.98rem; line-height: 1.25; }
+    .comment-author { font-weight: 700; margin-right: 0.35rem; }
+    .comment-form { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.55rem; }
+    .comment-form input { font-family: "Patrick Hand", cursive; font-size: 1rem; padding: 0.35rem 0.6rem; border: 2px solid var(--line); background: var(--paper); color: var(--ink); }
+    .comment-author-input { width: 140px; }
+    .comment-text-input { flex: 1; min-width: 170px; }
+    footer { text-align: center; margin-top: 2rem; padding: 1rem; font-size: 1.05rem; color: #efe9dc; border-top: 2px dashed rgba(239, 233, 220, 0.35); }
+  </style>
+</head>
+<body>
+  <!-- Fondo de parque ilustrado con estrellas fugaces -->
+  <div class="park-sky-bg" aria-hidden="true">
+    <canvas class="shooting-stars-canvas" id="shootingStarsCanvas"></canvas>
+    <svg class="park-scene-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+      <circle cx="1180" cy="145" r="46" fill="#fff3cf" opacity="0.18" />
+      <circle cx="1180" cy="145" r="34" fill="#fff6dc" opacity="0.72" />
+      <path d="M0,630 Q360,550 720,625 T1440,605 L1440,900 L0,900 Z" fill="#1d312a" opacity="0.88" />
+      <path d="M620,900 Q690,740 760,680 Q830,635 980,620 L1080,620 Q920,665 865,730 Q810,805 840,900 Z" fill="#3a3934" opacity="0.45" />
+      <g class="park-canopy-left">
+        <rect x="65" y="450" width="26" height="240" fill="#231c18" opacity="0.75" />
+        <ellipse cx="90" cy="435" rx="145" ry="95" fill="var(--tree-shadow)" />
+        <ellipse cx="210" cy="695" rx="185" ry="26" fill="rgba(0,0,0,0.28)" />
+      </g>
+      <g class="park-canopy-right">
+        <rect x="1348" y="445" width="26" height="245" fill="#231c18" opacity="0.75" />
+        <ellipse cx="1345" cy="430" rx="150" ry="98" fill="var(--tree-shadow)" />
+        <ellipse cx="1220" cy="695" rx="190" ry="26" fill="rgba(0,0,0,0.28)" />
+      </g>
+      <g stroke="#d8c8ae" stroke-width="2" opacity="0.55">
+        <line x1="290" y1="540" x2="290" y2="665" />
+        <circle cx="290" cy="536" r="7" fill="#ffe08a" />
+        <line x1="1155" y1="535" x2="1155" y2="665" />
+        <circle cx="1155" cy="531" r="7" fill="#ffe08a" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Stickers cutes tipo dibujo en los márgenes -->
+  <div class="stickers-layer" aria-hidden="true">
+    <svg class="sticker" style="left:2.2%;top:12%;--size:64px;--rot:-12deg;--dur:6.5s;" viewBox="0 0 80 80">
+      <polygon points="40,8 49,28 71,31 55,46 59,68 40,57 21,68 25,46 9,31 31,28" fill="#ffe17d" stroke="#1b1918" stroke-width="3.2" stroke-linejoin="round" />
+      <circle cx="33" cy="37" r="3" fill="#1b1918" /><circle cx="47" cy="37" r="3" fill="#1b1918" />
+      <path d="M36 44 Q40 48 44 44" fill="none" stroke="#1b1918" stroke-width="2.4" stroke-linecap="round" />
+    </svg>
+    <svg class="sticker" style="left:3.2%;top:37%;--size:86px;--rot:8deg;--dur:7.8s;--delay:-1.4s;" viewBox="0 0 90 90">
+      <polygon points="20,40 16,14 38,28" fill="#3a2f2d" stroke="#1b1918" stroke-width="3" stroke-linejoin="round" />
+      <polygon points="70,40 74,14 52,28" fill="#3a2f2d" stroke="#1b1918" stroke-width="3" stroke-linejoin="round" />
+      <ellipse cx="45" cy="52" rx="28" ry="24" fill="#f5ead6" stroke="#1b1918" stroke-width="3" />
+      <path d="M27 47 Q45 38 63 47 Q61 72 45 75 Q29 72 27 47 Z" fill="#3a2f2d" />
+      <ellipse cx="45" cy="61" rx="11" ry="8" fill="#f5ead6" />
+      <circle cx="36" cy="50" r="3.2" fill="#8fd3f4" /><circle cx="54" cy="50" r="3.2" fill="#8fd3f4" />
+      <polygon points="42,57 48,57 45,61" fill="#e299a4" />
+    </svg>
+    <svg class="sticker" style="right:2.6%;top:14%;--size:88px;--rot:6deg;--dur:8.5s;--delay:-2.1s;" viewBox="0 0 110 70">
+      <path d="M28,54 H82 A16,16 0 0,0 84,23 A22,22 0 0,0 43,19 A18,18 0 0,0 28,54 Z" fill="#eef6ff" stroke="#1b1918" stroke-width="3.2" stroke-linejoin="round" />
+      <circle cx="47" cy="40" r="2.8" fill="#1b1918" /><circle cx="65" cy="40" r="2.8" fill="#1b1918" />
+      <path d="M52 46 Q56 50 60 46" fill="none" stroke="#1b1918" stroke-width="2.3" stroke-linecap="round" />
+    </svg>
+    <svg class="sticker" style="left:2.4%;top:66%;--size:78px;--rot:-7deg;--dur:9.2s;--delay:-0.9s;" viewBox="0 0 90 90">
+      <g stroke="#ffb74d" stroke-width="4" stroke-linecap="round">
+        <line x1="45" y1="7" x2="45" y2="17" /><line x1="45" y1="73" x2="45" y2="83" />
+        <line x1="7" y1="45" x2="17" y2="45" /><line x1="73" y1="45" x2="83" y2="45" />
+        <line x1="18" y1="18" x2="25" y2="25" /><line x1="65" y1="65" x2="72" y2="72" />
+        <line x1="72" y1="18" x2="65" y2="25" /><line x1="25" y1="65" x2="18" y2="72" />
+      </g>
+      <circle cx="45" cy="45" r="22" fill="#ffd56b" stroke="#1b1918" stroke-width="3.2" />
+      <circle cx="38" cy="43" r="2.8" fill="#1b1918" /><circle cx="52" cy="43" r="2.8" fill="#1b1918" />
+      <path d="M40 51 Q45 56 50 51" fill="none" stroke="#1b1918" stroke-width="2.5" stroke-linecap="round" />
+    </svg>
+    <svg class="sticker" style="right:2.4%;top:43%;--size:80px;--rot:-9deg;--dur:7.2s;--delay:-3.1s;" viewBox="0 0 100 68">
+      <path d="M18,34 L4,20 L8,34 L4,48 Z" fill="#90d5e8" stroke="#1b1918" stroke-width="3" stroke-linejoin="round" />
+      <ellipse cx="54" cy="34" rx="34" ry="20" fill="#a8e6cf" stroke="#1b1918" stroke-width="3" />
+      <circle cx="72" cy="30" r="3.2" fill="#1b1918" />
+      <path d="M62 40 Q67 44 72 40" fill="none" stroke="#1b1918" stroke-width="2.3" stroke-linecap="round" />
+    </svg>
+    <svg class="sticker" style="right:3.2%;top:70%;--size:82px;--rot:11deg;--dur:8.8s;--delay:-1.8s;" viewBox="0 0 96 96">
+      <g fill="#ffffff" stroke="#1b1918" stroke-width="2.6">
+        <ellipse cx="48" cy="18" rx="9" ry="15" /><ellipse cx="48" cy="78" rx="9" ry="15" />
+        <ellipse cx="18" cy="48" rx="15" ry="9" /><ellipse cx="78" cy="48" rx="15" ry="9" />
+        <ellipse cx="27" cy="27" rx="9" ry="14" transform="rotate(-45 27 27)" /><ellipse cx="69" cy="27" rx="9" ry="14" transform="rotate(45 69 27)" />
+        <ellipse cx="27" cy="69" rx="9" ry="14" transform="rotate(45 27 69)" /><ellipse cx="69" cy="69" rx="9" ry="14" transform="rotate(-45 69 69)" />
+      </g>
+      <circle cx="48" cy="48" r="18" fill="#8b5a3c" stroke="#1b1918" stroke-width="3" />
+      <circle cx="42" cy="46" r="2.4" fill="#fff7dc" /><circle cx="54" cy="46" r="2.4" fill="#fff7dc" />
+      <path d="M44 53 Q48 57 52 53" fill="none" stroke="#fff7dc" stroke-width="2.2" stroke-linecap="round" />
+    </svg>
+    <svg class="sticker" style="left:46%;bottom:2.2%;--size:66px;--rot:-4deg;--dur:7.6s;--delay:-2.7s;" viewBox="0 0 90 86">
+      <circle cx="24" cy="24" r="12" fill="#c99b73" stroke="#1b1918" stroke-width="3" />
+      <circle cx="66" cy="24" r="12" fill="#c99b73" stroke="#1b1918" stroke-width="3" />
+      <ellipse cx="45" cy="49" rx="28" ry="25" fill="#d9ad84" stroke="#1b1918" stroke-width="3" />
+      <ellipse cx="45" cy="56" rx="12" ry="9" fill="#f7e6d2" />
+      <circle cx="35" cy="45" r="3" fill="#1b1918" /><circle cx="55" cy="45" r="3" fill="#1b1918" />
+      <ellipse cx="45" cy="53" rx="4.5" ry="3.2" fill="#3a2f2d" />
+    </svg>
+  </div>
+
+  <!-- Pétalo rosa secreto -->
+  <button type="button" class="sticker-petal-btn" id="pinkPetalBtn" aria-label="Pétalo rosa secreto">
+    <svg viewBox="0 0 80 80">
+      <path d="M40 8 C62 18 70 44 40 72 C10 44 18 18 40 8 Z" fill="#ff9ec4" stroke="#1b1918" stroke-width="3.4" stroke-linejoin="round" />
+      <path d="M40 18 Q44 42 40 62" fill="none" stroke="#ffe4ef" stroke-width="2.5" stroke-linecap="round" />
+    </svg>
+  </button>
+
+  <!-- Modal cute de Julieta -->
+  <div class="julieta-modal" id="julietaModal" role="dialog" aria-modal="true" aria-labelledby="julietaTitle">
+    <div class="julieta-card">
+      <div class="julieta-sparkles">✦ 🌸 ✨ 🌷 ✦</div>
+      <h3 class="julieta-title" id="julietaTitle">¡FELICIDADES HAS ENCONTRADO FRAGMENTOS DE JULIETA!</h3>
+      <div class="julieta-photo-wrap"><img src="./julieta.png" alt="Fragmentos de Julieta" /></div>
+      <button type="button" class="julieta-close-btn" id="closeJulietaModalBtn">Guardar en mi memoria</button>
+    </div>
+  </div>
+
+  <!-- Cursores -->
+  <div class="magic-wand-cursor" id="magicWandCursor" aria-hidden="true">
+    <svg viewBox="0 0 64 64">
+      <line x1="12" y1="54" x2="36" y2="30" stroke="#f5e6c8" stroke-width="6" stroke-linecap="round" />
+      <line x1="12" y1="54" x2="36" y2="30" stroke="#8a5a3c" stroke-width="2.5" stroke-linecap="round" />
+      <g class="wand-star-spin"><polygon points="44,8 48,18 59,19 50,26 53,37 44,31 35,37 38,26 29,19 40,18" fill="#ffe066" stroke="#1b1918" stroke-width="2" stroke-linejoin="round" /></g>
+    </svg>
+  </div>
+
+  <div class="pencil-cursor" id="pencilCursor" aria-hidden="true">
+    <svg id="pencilSvg" viewBox="0 0 40 40">
+      <path d="M8 32 L11 22 L29 4 L36 11 L18 29 Z" fill="#ffd56b" stroke="#1b1918" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M8 32 L15 30 L10 25 Z" fill="#f5e6c8" stroke="#1b1918" stroke-width="2" stroke-linejoin="round" />
+      <path d="M8 32 L11 29 L11 32 Z" fill="#1b1918" />
+      <rect x="27" y="4" width="8" height="7" rx="1.5" transform="rotate(45 27 4)" fill="#e79aa8" stroke="#1b1918" stroke-width="2" />
+    </svg>
+  </div>
+
+  <!-- Portada nueva (reemplaza al gato siamés y sin menú hub) -->
+  <div class="welcome-gate" id="welcomeGate">
+    <div class="intro-card">
+      <p class="intro-kicker">Bienvenido a</p>
+      <h1 class="intro-title" aria-label="DIARIO DE BITÁCORA">
+        <span class="title-line">
+          D<span class="star-i"><svg class="star-dot" viewBox="0 0 24 24"><polygon points="12,1 15,8.5 23,9.2 17,14.5 18.8,22.5 12,18.2 5.2,22.5 7,14.5 1,9.2 9,8.5" fill="#ffd56b" stroke="#1b1918" stroke-width="2" /></svg><span class="i-stem">ı</span></span>AR<span class="star-i"><svg class="star-dot alt" viewBox="0 0 24 24"><polygon points="12,1 15,8.5 23,9.2 17,14.5 18.8,22.5 12,18.2 5.2,22.5 7,14.5 1,9.2 9,8.5" fill="#ffe599" stroke="#1b1918" stroke-width="2" /></svg><span class="i-stem">ı</span></span>O
+        </span>
+        <span class="title-de">DE</span>
+        <span class="title-line">
+          B<span class="star-i"><svg class="star-dot" viewBox="0 0 24 24"><polygon points="12,1 15,8.5 23,9.2 17,14.5 18.8,22.5 12,18.2 5.2,22.5 7,14.5 1,9.2 9,8.5" fill="#ffd56b" stroke="#1b1918" stroke-width="2" /></svg><span class="i-stem">ı</span></span>TÁCORA
+        </span>
+      </h1>
+      <div class="cover-actions">
+        <button type="button" class="enter-gate-btn" id="enterBtn">Entrar a bitácora</button>
+        <button type="button" class="news-gate-btn" id="openNewsFromGateBtn"><span class="bang-anim">!</span> Noticia del día</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ventana aparte: Hoy celebramos el cumpleaños de Chuchito -->
+  <div class="birthday-modal" id="birthdayModal" role="dialog" aria-modal="true" aria-labelledby="birthdayModalTitle">
+    <div class="birthday-modal-card">
+      <div class="birthday-modal-bar">
+        <h2 class="birthday-modal-heading" id="birthdayModalTitle">Hoy celebramos el cumpleaños de Chuchito</h2>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" class="pill-btn active" id="goToLetterBtn">Ir a la carta</button>
+          <button type="button" class="pill-btn" id="closeBirthdayModalBtn">Cerrar</button>
+        </div>
+      </div>
+
+      <header class="hero" id="heroHeader">
+        <canvas class="fireworks-canvas" id="fireworksCanvas" aria-hidden="true"></canvas>
+        <div class="cake-hero" id="cakeHero">
+          <div class="hero-header-stack">
+            <div class="greeting-group">
+              <svg class="arc-svg" viewBox="0 0 560 88" aria-label="HAPPY BIRTHDAY">
+                <defs><path id="happyArcPath" d="M 52,76 Q 280,6 508,76" fill="none" /></defs>
+                <text class="happy-arc-text"><textPath href="#happyArcPath" startOffset="50%" text-anchor="middle">HAPPY BIRTHDAY</textPath></text>
+              </svg>
+              <div class="chuchito-sketch-text">CHUCHITO!</div>
+            </div>
+            <div class="twenty-two-banner" id="twentyTwoBanner" aria-live="polite">22 YEARS</div>
+          </div>
+
+          <svg class="cake-svg" viewBox="0 0 360 245" role="img" aria-label="Pastel de cumpleaños con vela">
+            <defs>
+              <radialGradient id="candleGlowGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffd875" stop-opacity="0.9" /><stop offset="55%" stop-color="#ff9d42" stop-opacity="0.28" /><stop offset="100%" stop-color="#ff9d42" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <g class="candle-trigger" id="candleTrigger" role="button" aria-label="Vela">
+              <circle class="flame-halo" cx="180" cy="54" r="32" fill="url(#candleGlowGrad)" />
+              <g class="candle-rays" stroke="var(--line)" stroke-width="3.2" stroke-linecap="round"><line x1="144" y1="59" x2="130" y2="51" /><line x1="148" y1="76" x2="132" y2="80" /><line x1="216" y1="59" x2="230" y2="51" /><line x1="212" y1="76" x2="228" y2="80" /></g>
+              <path class="smoke-puff" d="M180,42 Q172,30 183,20 Q191,11 181,1" />
+              <g class="flame-group"><path d="M180 28 C189 41 192 51 180 60 C168 51 171 41 180 28 Z" fill="#ffbe4f" stroke="var(--line)" stroke-width="3" stroke-linejoin="round" /><path d="M180 38 C184 45 185 51 180 56 C175 51 176 45 180 38 Z" fill="#fff7d6" /></g>
+              <g stroke="var(--line)" stroke-width="3.2" stroke-linejoin="round"><rect x="170" y="62" width="20" height="58" rx="4" fill="var(--card)" /><line x1="171" y1="75" x2="189" y2="87" /><line x1="171" y1="90" x2="189" y2="102" /><line x1="171" y1="105" x2="189" y2="117" /></g>
+            </g>
+            <ellipse cx="180" cy="204" rx="84" ry="18" fill="var(--card)" stroke="var(--line)" stroke-width="3.5" />
+            <path d="M108 132 C108 110 252 110 252 132 L252 192 C252 206 108 206 108 192 Z" fill="var(--card)" stroke="var(--line)" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M108 136 Q126 155 144 138 Q162 158 180 139 Q198 157 216 138 Q234 154 252 136 L252 128 Q180 112 108 128 Z" fill="var(--paper)" stroke="var(--line)" stroke-width="3.2" stroke-linejoin="round" />
+            <g fill="none" stroke="var(--line)" stroke-width="2.6"><ellipse cx="146" cy="123" rx="6" ry="3.5" /><ellipse cx="214" cy="123" rx="6" ry="3.5" /><ellipse cx="180" cy="131" rx="6" ry="3.2" /></g>
+            <g fill="none" stroke="var(--line)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M134 176 C134 170 142 170 142 176 C142 182 134 186 134 186 C134 186 126 182 126 176 C126 170 134 170 134 176 Z" />
+              <path d="M224 176 C224 170 232 170 232 176 C232 182 224 186 224 186 C224 186 216 182 216 176 C216 170 224 170 224 176 Z" />
+              <polygon points="180,167 183,174 191,174 185,179 187,187 180,182 173,187 175,179 169,174 177,174" />
+            </g>
+          </svg>
+          <p class="hero-caption">Déjale una nota, un regalito o un dibujito en nube antes de cerrar la edición.</p>
+        </div>
+      </header>
+    </div>
+  </div>
+
+  <!-- Modal Noticia del día -->
+  <div class="news-modal" id="newsModal" role="dialog" aria-modal="true" aria-labelledby="newsModalTitle">
+    <div class="news-modal-card">
+      <div class="news-modal-head">
+        <h3 class="news-modal-title" id="newsModalTitle"><span class="bang-anim">!</span> Noticia del día</h3>
+        <button type="button" class="pill-btn active" id="closeNewsModalBtn">Cerrar</button>
+      </div>
+      <div class="cover-frame"><img id="coverImg" src="./noticia.png" alt="Noticia del día - En otras dimensiones" /></div>
+      <div class="news-actions">
+        <button type="button" class="pill-btn" id="lensToggleBtn">Lupa: Off</button>
+        <a class="pill-link" id="downloadCoverGateBtn" href="./noticia.png" download="noticia-chuchito.png">Descargar imagen</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="loupe-lens" id="loupeLens" aria-hidden="true">
+    <canvas id="loupeCanvas" width="240" height="240"></canvas>
+    <svg class="loupe-frame-svg" viewBox="0 0 300 300">
+      <circle cx="130" cy="130" r="104" fill="none" stroke="#1b1918" stroke-width="12" />
+      <circle cx="130" cy="130" r="97" fill="none" stroke="#efe9dc" stroke-width="3" opacity="0.75" />
+      <rect x="202" y="196" width="86" height="24" rx="10" transform="rotate(45 202 196)" fill="#2b2623" stroke="#1b1918" stroke-width="6" />
+    </svg>
+  </div>
+
+  <!-- Aviso de glitch -->
+  <div class="glitch-takeover-overlay" id="glitchTakeover" role="alert" aria-live="assertive">
+    <div class="glitch-takeover-box">
+      <p class="glitch-giant-msg" id="glitchGiantMsg">NO ACEPTES REGALOS DE NINGÚN EXTRAÑO!</p>
+      <div class="glitch-sub-msg" id="glitchSubMsg">CUIDADO NO ACEPTAR REGALOS DE CUALQUIER EXTRAÑO!</div>
+      <div class="glitch-actions">
+        <button type="button" class="glitch-close-btn" id="closeGlitchBtn">Restaurar edición</button>
+        <button type="button" class="glitch-secret-btn" id="openDimensionsBtn">%!$%#</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal tétrico de Otras Dimensiones -->
+  <div class="dimensions-modal" id="dimensionsModal" role="dialog" aria-modal="true" aria-labelledby="dimensionsTitle">
+    <div class="dimensions-card">
+      <h3 class="dimensions-title" id="dimensionsTitle">¡FELICIDADES HAS ENCONTRADO FRAGMENTOS DE "OTRAS DIMENSIONES"!</h3>
+      <div class="dimensions-photo-wrap"><img src="./otrasdimensiones.jpg" alt="Fragmentos de Otras Dimensiones" /></div>
+      <button type="button" class="dimensions-close-btn" id="closeDimensionsBtn">Cerrar señal</button>
+    </div>
+  </div>
+
+  <!-- Modal secreto de NUMET -->
+  <div class="numet-modal" id="numetModal" role="dialog" aria-modal="true" aria-labelledby="numetTitle">
+    <div class="numet-card">
+      <h3 class="numet-title" id="numetTitle">¡FELICIDADES DETECTIVE HAS ENCONTRADO FRAGMENTO DE NUMET!</h3>
+      <div class="numet-photo-wrap"><img src="./numetvol2.jpg" alt="Fragmento de NUMET" /></div>
+      <button type="button" class="numet-close-btn" id="closeNumetModalBtn">Cerrar archivo</button>
+    </div>
+  </div>
+
+  <div class="draw-modal" id="drawModal" role="dialog" aria-modal="true" aria-labelledby="drawModalTitle">
+    <div class="draw-modal-card">
+      <div class="draw-modal-head">
+        <h3 class="draw-modal-title" id="drawModalTitle">Lienzo expandido</h3>
+        <button type="button" class="pill-btn active" id="closeDrawModalBtn">Listo / Cerrar</button>
+      </div>
+      <div class="draw-toolbar" id="modalDrawToolbar"></div>
+      <div class="draw-modal-canvas-wrap"><canvas id="drawPadExpanded" width="900" height="460"></canvas></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="topbar">
+      <button type="button" class="pill-btn" id="reopenCoverBtn">Portada</button>
+      <button type="button" class="pill-btn" id="openBirthdayModalBtn">🎂 Cumpleaños Chuchito</button>
+      <button type="button" class="pill-btn" id="openNewsTopBtn"><span class="bang-anim">!</span> Noticia del día</button>
+      <button type="button" class="pill-btn" id="soundToggleBtn">SFX: Off</button>
+    </div>
+
+    <div class="music-bar" aria-label="Reproductor de música de fondo">
+      <button type="button" class="play-btn" id="musicPlayBtn">Play</button>
+      <div class="track-meta">
+        <div class="track-title">yo quiero decirte ft morrito (demo)</div>
+        <div class="track-sub" id="musicStatus">Audio de fondo · bucle</div>
+        <div class="seek-wrap">
+          <input type="range" class="seek-bar" id="musicSeek" min="0" max="100" value="0" step="0.1" aria-label="Progreso de la canción" />
+          <span class="time-label" id="musicTime">0:00 / 0:00</span>
+        </div>
+      </div>
+      <button type="button" class="pill-btn" id="musicMuteBtn">Vol: On</button>
+    </div>
+
+    <!-- Apartado de la carta: intacto -->
+    <section class="panel letter-panel" id="letterSection">
+      <div class="letter-stamp">Carta de arte</div>
+      <p class="letter-salutation">Querido Chuchito,</p>
+      <form id="bdayForm">
+        <div class="row-mode">
+          <button type="button" class="mode-btn active" id="namedModeBtn">Con nombre</button>
+          <button type="button" class="mode-btn" id="anonModeBtn">Anónimo</button>
+        </div>
+        <label for="sender">¿Quién manda?</label>
+        <input type="text" id="sender" placeholder="Tu nombre o apodo" />
+        <label>Elige un regalito</label>
+        <div class="gifts">
+          <button type="button" class="gift-option active" data-gift="Pastelito"><span class="emoji">🎂</span> Pastelito</button>
+          <button type="button" class="gift-option" data-gift="Cartita"><span class="emoji">💌</span> Cartita</button>
+          <button type="button" class="gift-option" data-gift="Estrellita"><span class="emoji">⭐</span> Estrellita</button>
+          <button type="button" class="gift-option" data-gift="Cafecito"><span class="emoji">☕</span> Cafecito</button>
+          <button type="button" class="gift-option" data-gift="Sorpresa"><span class="emoji">🎁</span> Sorpresa</button>
+        </div>
+        <input type="hidden" id="selectedGift" value="Pastelito" />
+        <label for="message">Mensaje</label>
+        <textarea id="message" rows="5" required placeholder="Escríbele algo bonito en esta hoja..."></textarea>
+        <label for="giftLink">Enlace opcional (canción, foto, etc.)</label>
+        <input type="url" id="giftLink" placeholder="https://..." />
+        <label>Dibujo en nube</label>
+        <div class="palette" id="colorPalette" style="margin-bottom:0.5rem;align-items:center;">
+          <button type="button" class="swatch active" data-color="#1b1918" style="background:#1b1918;"></button>
+          <button type="button" class="swatch" data-color="#9e2a4b" style="background:#9e2a4b;"></button>
+          <button type="button" class="swatch" data-color="#4c3f7a" style="background:#4c3f7a;"></button>
+          <button type="button" class="swatch" data-color="#2c6e63" style="background:#2c6e63;"></button>
+          <button type="button" class="swatch" data-color="#b86b35" style="background:#b86b35;"></button>
+        </div>
+        <div class="draw-toolbar" id="inlineDrawToolbar">
+          <button type="button" class="pill-btn active" id="penToolBtn">✏️ Pincel</button>
+          <button type="button" class="pill-btn" id="eraserToolBtn">🧼 Goma</button>
+          <label class="size-wrap">Grosor <input type="range" class="brush-size" id="brushSizeInput" min="2" max="28" value="4" /></label>
+          <button type="button" class="pill-btn" id="expandDrawBtn">⛶ Expandir</button>
+          <button type="button" class="pill-btn danger" id="clearPadBtn">🗑️ Borrar todo</button>
+        </div>
+        <div class="cloud-canvas-wrap"><canvas id="drawPad" width="680" height="190"></canvas></div>
+        <div class="letter-signoff">Con cariño, desde la bitácora.</div>
+        <div class="consent-box">
+          <label for="saveToLogbook">
+            <input type="checkbox" id="saveToLogbook" checked />
+            <span><strong>¿Quieres guardarlo en la bitácora?</strong><span class="consent-note">Recuerda que será visible para todos aquellos que entren a la página.</span></span>
+          </label>
+        </div>
+        <button type="submit" class="submit-btn" id="submitBtn">Enviar dedicatoria</button>
+        <div class="status" id="statusMsg"></div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2 style="font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:1.7rem;margin:0 0 0.8rem;">Bitácora de Cumpleaños</h2>
+      <div class="notes-wall" id="notesWall">Cargando...</div>
+    </section>
+
+    <footer>© <span id="yr"></span> Diario de Bitácora · Todos los derechos reservados.</footer>
+  </div>
+
+  <script>
+    const FORMSPREE_URL = "https://formspree.io/f/mzegkadl";
+    const FIREBASE_DB_URL = "https://hbd-chuchito-default-rtdb.firebaseio.com";
+    const SONG_SRC = "./yoquierodecirtedemo.mp3";
+    document.getElementById("yr").textContent = new Date().getFullYear();
+
+    // Estrellas fugaces + chispas de varita mágica
+    const skyCanvas = document.getElementById("shootingStarsCanvas"), sctx = skyCanvas.getContext("2d");
+    let stars = [], meteors = [], sparkles = [];
+    function resizeSkyCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      skyCanvas.width = Math.max(1, Math.floor(window.innerWidth * dpr)); skyCanvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+      sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      stars = Array.from({ length: 75 }, () => ({ x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight * 0.68, r: 0.7 + Math.random() * 1.8, phase: Math.random() * Math.PI * 2, speed: 0.02 + Math.random() * 0.04 }));
+    }
+    window.addEventListener("resize", resizeSkyCanvas); resizeSkyCanvas();
+    function spawnMeteor() { meteors.push({ x: Math.random() * window.innerWidth * 0.85, y: Math.random() * window.innerHeight * 0.32, vx: 6.5 + Math.random() * 5.5, vy: 3.2 + Math.random() * 3.1, life: 1 }); }
+    setInterval(() => { if (Math.random() < 0.75) spawnMeteor(); }, 2300);
+
+    // Cursores
+    const wandEl = document.getElementById("magicWandCursor"), pencilEl = document.getElementById("pencilCursor");
+    let lastSparkleTime = 0, isOverDrawPad = false, forceHideCursors = false, modalCursorLock = false;
+    function syncCursors() {
+      if (!window.matchMedia("(pointer: fine)").matches) return;
+      if (forceHideCursors || modalCursorLock) { wandEl.classList.remove("show"); pencilEl.classList.remove("show"); return; }
+      if (isOverDrawPad) { wandEl.classList.remove("show"); pencilEl.classList.add("show"); }
+      else { pencilEl.classList.remove("show"); wandEl.classList.add("show"); }
+    }
+    function setModalCursorLock(locked) {
+      modalCursorLock = Boolean(locked);
+      document.body.classList.toggle("modal-cursor-lock", modalCursorLock);
+      if (modalCursorLock) {
+        isOverDrawPad = false;
+        forceHideCursors = true;
+        wandEl.classList.remove("show");
+        pencilEl.classList.remove("show");
+        loupeLens.classList.remove("active");
+      } else {
+        forceHideCursors = false;
+        syncCursors();
+      }
+    }
+    function hideWandForLoupe(hide) { forceHideCursors = Boolean(hide); syncCursors(); }
+    if (window.matchMedia("(pointer: fine)").matches) {
+      window.addEventListener("pointermove", (e) => {
+        wandEl.style.left = `${e.clientX}px`; wandEl.style.top = `${e.clientY}px`;
+        pencilEl.style.left = `${e.clientX}px`; pencilEl.style.top = `${e.clientY}px`;
+        if (modalCursorLock) return;
+        syncCursors();
+        const now = performance.now();
+        if (!isOverDrawPad && !forceHideCursors && now - lastSparkleTime > 38) {
+          lastSparkleTime = now;
+          sparkles.push({ x: e.clientX + 26, y: e.clientY + 12, vx: (Math.random() - 0.5) * 1.4, vy: -0.6 - Math.random() * 1.2, alpha: 1, size: 2 + Math.random() * 3.2 });
+        }
+      });
+      document.addEventListener("pointerleave", () => { wandEl.classList.remove("show"); pencilEl.classList.remove("show"); });
+    }
+
+    (function animateSky() {
+      const w = window.innerWidth, h = window.innerHeight; sctx.clearRect(0, 0, w, h);
+      for (const st of stars) { st.phase += st.speed; const a = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(st.phase)); sctx.fillStyle = `rgba(255, 246, 220, ${a.toFixed(2)})`; sctx.beginPath(); sctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); sctx.fill(); }
+      meteors = meteors.filter((m) => m.life > 0);
+      for (const m of meteors) { const tailX = m.x - m.vx * 11, tailY = m.y - m.vy * 11; const grad = sctx.createLinearGradient(m.x, m.y, tailX, tailY); grad.addColorStop(0, `rgba(255, 248, 214, ${m.life})`); grad.addColorStop(1, "rgba(255, 248, 214, 0)"); sctx.strokeStyle = grad; sctx.lineWidth = 2.4; sctx.lineCap = "round"; sctx.beginPath(); sctx.moveTo(m.x, m.y); sctx.lineTo(tailX, tailY); sctx.stroke(); m.x += m.vx; m.y += m.vy; m.life -= 0.024; }
+      sparkles = sparkles.filter((sp) => sp.alpha > 0.03);
+      for (const sp of sparkles) { sp.x += sp.vx; sp.y += sp.vy; sp.alpha -= 0.035; sctx.fillStyle = `rgba(255, 228, 128, ${sp.alpha.toFixed(2)})`; sctx.beginPath(); sctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2); sctx.fill(); }
+      requestAnimationFrame(animateSky);
+    })();
+
+    // Audio
+    let audioCtx = null, sfxOn = false; const soundToggleBtn = document.getElementById("soundToggleBtn");
+    function ensureAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === "suspended") audioCtx.resume(); }
+    function playClickTone(freq = 640, dur = 0.06, vol = 0.035) { if (!sfxOn) return; ensureAudio(); const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); osc.type = "triangle"; osc.frequency.setValueAtTime(freq, now); osc.frequency.exponentialRampToValueAtTime(freq * 1.25, now + dur); gain.gain.setValueAtTime(0.001, now); gain.gain.exponentialRampToValueAtTime(vol, now + 0.01); gain.gain.exponentialRampToValueAtTime(0.0001, now + dur); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + dur + 0.01); }
+    function playHeartPop(liked = true) { ensureAudio(); const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); osc.type = "sine"; osc.frequency.setValueAtTime(liked ? 360 : 520, now); osc.frequency.exponentialRampToValueAtTime(liked ? 820 : 260, now + 0.09); gain.gain.setValueAtTime(0.001, now); gain.gain.linearRampToValueAtTime(0.14, now + 0.012); gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.13); }
+    function playPageTurnSound() { ensureAudio(); const now = audioCtx.currentTime, duration = 0.24, len = Math.floor(audioCtx.sampleRate * duration), buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate), data = buf.getChannelData(0); for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI); const src = audioCtx.createBufferSource(); src.buffer = buf; const filter = audioCtx.createBiquadFilter(); filter.type = "bandpass"; filter.frequency.setValueAtTime(1100, now); filter.frequency.exponentialRampToValueAtTime(2900, now + duration * 0.65); const gain = audioCtx.createGain(); gain.gain.setValueAtTime(0.14, now); gain.gain.exponentialRampToValueAtTime(0.001, now + duration); src.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination); src.start(now); }
+    function playKeyTone() { if (!sfxOn) return; ensureAudio(); const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); osc.type = "sine"; osc.frequency.setValueAtTime(520 + Math.random() * 160, now); gain.gain.setValueAtTime(0.015, now); gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.05); }
+    function playJulietaChime() { try { ensureAudio(); const notes = [523.25, 659.25, 783.99, 1046.5]; notes.forEach((freq, idx) => { const now = audioCtx.currentTime + idx * 0.08, osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); osc.type = "sine"; osc.frequency.setValueAtTime(freq, now); gain.gain.setValueAtTime(0.001, now); gain.gain.exponentialRampToValueAtTime(0.09, now + 0.02); gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.36); }); } catch (_) {} }
+    function playFnafSixAmSynth() { try { ensureAudio(); const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5]; notes.forEach((freq, i) => { const now = audioCtx.currentTime + i * 0.09, osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); osc.type = "triangle"; osc.frequency.setValueAtTime(freq, now); gain.gain.setValueAtTime(0.001, now); gain.gain.exponentialRampToValueAtTime(0.11, now + 0.03); gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.75); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.78); }); } catch (_) {} }
+
+    let glitchSoundInterval = null;
+    function startGlitchFailureSound() { stopGlitchFailureSound(); ensureAudio(); const burst = () => { if (!audioCtx) return; const now = audioCtx.currentTime, dur = 0.045 + Math.random() * 0.085, len = Math.floor(audioCtx.sampleRate * dur), buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate), ch = buf.getChannelData(0); for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * (Math.random() > 0.25 ? 1 : 0.15); const noise = audioCtx.createBufferSource(); noise.buffer = buf; const filter = audioCtx.createBiquadFilter(); filter.type = "bandpass"; filter.frequency.setValueAtTime(900 + Math.random() * 3200, now); filter.Q.setValueAtTime(3.2, now); const nGain = audioCtx.createGain(); nGain.gain.setValueAtTime(0.16, now); nGain.gain.exponentialRampToValueAtTime(0.001, now + dur); noise.connect(filter); filter.connect(nGain); nGain.connect(audioCtx.destination); noise.start(now); const osc = audioCtx.createOscillator(), oGain = audioCtx.createGain(); osc.type = "sawtooth"; const f = 140 + Math.random() * 980; osc.frequency.setValueAtTime(f, now); osc.frequency.setValueAtTime(f * (0.45 + Math.random() * 0.8), now + dur * 0.5); oGain.gain.setValueAtTime(0.06, now); oGain.gain.exponentialRampToValueAtTime(0.001, now + dur); osc.connect(oGain); oGain.connect(audioCtx.destination); osc.start(now); osc.stop(now + dur + 0.01); }; burst(); glitchSoundInterval = setInterval(burst, 105); }
+    function stopGlitchFailureSound() { if (glitchSoundInterval) { clearInterval(glitchSoundInterval); glitchSoundInterval = null; } }
+    soundToggleBtn.addEventListener("click", () => { sfxOn = !sfxOn; soundToggleBtn.textContent = sfxOn ? "SFX: On" : "SFX: Off"; if (sfxOn) playClickTone(820, 0.07); });
+
+    // Pétalo rosa de Julieta
+    const pinkPetalBtn = document.getElementById("pinkPetalBtn"), julietaModal = document.getElementById("julietaModal"), closeJulietaModalBtn = document.getElementById("closeJulietaModalBtn");
+    pinkPetalBtn.addEventListener("click", () => { setModalCursorLock(true); julietaModal.classList.add("open"); playJulietaChime(); });
+    function closeJulietaModal() { julietaModal.classList.remove("open"); setModalCursorLock(false); }
+    closeJulietaModalBtn.addEventListener("click", closeJulietaModal);
+    julietaModal.addEventListener("click", (e) => { if (e.target === julietaModal) closeJulietaModal(); });
+
+    // Ventana aparte de cumpleaños + vela + fuegos artificiales
+    const birthdayModal = document.getElementById("birthdayModal");
+    const openBirthdayModalBtn = document.getElementById("openBirthdayModalBtn");
+    const closeBirthdayModalBtn = document.getElementById("closeBirthdayModalBtn");
+    const goToLetterBtn = document.getElementById("goToLetterBtn");
+    const candleTrigger = document.getElementById("candleTrigger"), cakeHero = document.getElementById("cakeHero"), heroHeader = document.getElementById("heroHeader"), fireworksCanvas = document.getElementById("fireworksCanvas"), fwCtx = fireworksCanvas.getContext("2d");
+    let candleBlown = false, fwParticles = [], fwRafId = null;
+
+    function resizeFireworksCanvas() { const rect = heroHeader.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2); fireworksCanvas.width = Math.max(1, Math.floor(rect.width * dpr)); fireworksCanvas.height = Math.max(1, Math.floor(rect.height * dpr)); fwCtx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    window.addEventListener("resize", resizeFireworksCanvas);
+    function openBirthdayModal() { birthdayModal.classList.add("open"); requestAnimationFrame(resizeFireworksCanvas); playPageTurnSound(); }
+    function closeBirthdayModal() { birthdayModal.classList.remove("open"); }
+    openBirthdayModalBtn.addEventListener("click", openBirthdayModal);
+    closeBirthdayModalBtn.addEventListener("click", closeBirthdayModal);
+    birthdayModal.addEventListener("click", (e) => { if (e.target === birthdayModal) closeBirthdayModal(); });
+    goToLetterBtn.addEventListener("click", () => {
+      closeBirthdayModal();
+      document.getElementById("letterSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    function spawnFireworkBurst(x, y, colors) { for (let i = 0; i < 28; i++) { const angle = (Math.PI * 2 * i) / 28 + (Math.random() - 0.5) * 0.25, speed = 1.6 + Math.random() * 4.2; fwParticles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 1.1, alpha: 1, decay: 0.014 + Math.random() * 0.016, size: 2.2 + Math.random() * 2.6, color: colors[Math.floor(Math.random() * colors.length)] }); } }
+    function launchFireworksShow() { resizeFireworksCanvas(); const w = heroHeader.clientWidth, h = heroHeader.clientHeight, palette = ["#ffbe4f", "#ff6b6b", "#7bdff2", "#b892ff", "#9bf6ff", "#ffd6a5"]; [[0, w * 0.22, h * 0.28], [180, w * 0.78, h * 0.26], [360, w * 0.5, h * 0.18], [560, w * 0.32, h * 0.38], [740, w * 0.68, h * 0.35]].forEach(([d, x, y]) => setTimeout(() => spawnFireworkBurst(x, y, palette), d)); if (!fwRafId) { const tick = () => { fwCtx.clearRect(0, 0, heroHeader.clientWidth, heroHeader.clientHeight); fwCtx.globalCompositeOperation = "lighter"; fwParticles = fwParticles.filter((p) => p.alpha > 0.02); for (const p of fwParticles) { p.x += p.vx; p.y += p.vy; p.vy += 0.065; p.vx *= 0.985; p.alpha -= p.decay; fwCtx.save(); fwCtx.globalAlpha = Math.max(0, p.alpha); fwCtx.fillStyle = p.color; fwCtx.beginPath(); fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2); fwCtx.fill(); fwCtx.restore(); } fwCtx.globalCompositeOperation = "source-over"; if (fwParticles.length > 0) fwRafId = requestAnimationFrame(tick); else { fwCtx.clearRect(0, 0, heroHeader.clientWidth, heroHeader.clientHeight); fwRafId = null; } }; fwRafId = requestAnimationFrame(tick); } }
+    const fnafYayAudio = new Audio("./yeiii.mp3"); fnafYayAudio.volume = 0.78;
+    candleTrigger.addEventListener("click", (e) => {
+      e.currentTarget.blur();
+      candleBlown = !candleBlown;
+      cakeHero.classList.toggle("blown", candleBlown);
+      heroHeader.classList.toggle("candle-out", candleBlown);
+      if (candleBlown) {
+        setTimeout(() => {
+          launchFireworksShow();
+          fnafYayAudio.currentTime = 0;
+          fnafYayAudio.play().catch(() => playFnafSixAmSynth());
+        }, 160);
+      } else {
+        playClickTone(880, 0.09, 0.04);
+      }
+    });
+
+    // Música
+    const bgAudio = new Audio(SONG_SRC); bgAudio.loop = true; bgAudio.preload = "metadata"; bgAudio.volume = 0.35;
+    const musicPlayBtn = document.getElementById("musicPlayBtn"), musicMuteBtn = document.getElementById("musicMuteBtn"), musicSeek = document.getElementById("musicSeek"), musicTime = document.getElementById("musicTime"), musicStatus = document.getElementById("musicStatus");
+    let bgAmbientNode = null, usingFallbackDrone = false, isSeeking = false, musicWasPlayingBeforeGlitch = false;
+    const fmtTime = (sec) => (!Number.isFinite(sec) || sec < 0 ? "0:00" : `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`);
+    function startSynthDrone() { if (bgAmbientNode) return; ensureAudio(); const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate), ch = buf.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1; const src = audioCtx.createBufferSource(); src.buffer = buf; src.loop = true; const filter = audioCtx.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = 320; const gain = audioCtx.createGain(); gain.gain.value = bgAudio.muted ? 0 : 0.025; src.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination); src.start(); bgAmbientNode = { noise: src, gain }; usingFallbackDrone = true; musicStatus.textContent = "Respaldo ambiente"; }
+    function stopSynthDrone() { if (!bgAmbientNode) return; try { bgAmbientNode.noise.stop(); } catch (_) {} bgAmbientNode = null; usingFallbackDrone = false; }
+    async function playMusic() { try { await bgAudio.play(); stopSynthDrone(); musicStatus.textContent = "Reproduciendo demo · bucle"; musicPlayBtn.textContent = "Pause"; } catch (_) { startSynthDrone(); musicPlayBtn.textContent = "Pause"; } }
+    function pauseMusic() { bgAudio.pause(); stopSynthDrone(); musicStatus.textContent = "Pausado"; musicPlayBtn.textContent = "Play"; }
+    musicPlayBtn.addEventListener("click", () => (bgAudio.paused && !usingFallbackDrone ? playMusic() : pauseMusic()));
+    musicMuteBtn.addEventListener("click", () => { bgAudio.muted = !bgAudio.muted; if (bgAmbientNode) bgAmbientNode.gain.gain.value = bgAudio.muted ? 0 : 0.025; musicMuteBtn.textContent = bgAudio.muted ? "Vol: Off" : "Vol: On"; });
+    bgAudio.addEventListener("loadedmetadata", () => { musicSeek.max = String(bgAudio.duration || 100); musicTime.textContent = `0:00 / ${fmtTime(bgAudio.duration)}`; });
+    bgAudio.addEventListener("timeupdate", () => { if (isSeeking) return; musicSeek.value = String(bgAudio.currentTime || 0); musicTime.textContent = `${fmtTime(bgAudio.currentTime)} / ${fmtTime(bgAudio.duration)}`; });
+    musicSeek.addEventListener("input", () => { isSeeking = true; musicTime.textContent = `${fmtTime(Number(musicSeek.value))} / ${fmtTime(bgAudio.duration)}`; });
+    musicSeek.addEventListener("change", () => { bgAudio.currentTime = Number(musicSeek.value); isSeeking = false; });
+
+    // Portada, Noticia del día, Lupa y Secreto NUMET
+    const welcomeGate = document.getElementById("welcomeGate"), newsModal = document.getElementById("newsModal"), loupeLens = document.getElementById("loupeLens"), coverImg = document.getElementById("coverImg"), loupeCanvas = document.getElementById("loupeCanvas"), lctx = loupeCanvas.getContext("2d"), lensToggleBtn = document.getElementById("lensToggleBtn");
+    const numetModal = document.getElementById("numetModal"), closeNumetModalBtn = document.getElementById("closeNumetModalBtn");
+    const NUMET_ZONE = { xMin: 0.54, xMax: 0.78, yMin: 0.60, yMax: 0.76 };
+    const NUMET_FOCUS_MS = 450;
+    let lensEnabled = false, numetFocusTimer = null, numetUnlockedThisOpen = false, lastNormPos = null;
+    const ZOOM = 2.4;
+
+    function openNumetModal() { lensEnabled = false; lensToggleBtn.textContent = "Lupa: Off"; clearTimeout(numetFocusTimer); numetFocusTimer = null; setModalCursorLock(true); numetModal.classList.add("open"); playJulietaChime(); }
+    function closeNumetModal() { clearTimeout(numetFocusTimer); numetFocusTimer = null; numetModal.classList.remove("open"); setModalCursorLock(false); }
+    closeNumetModalBtn.addEventListener("click", closeNumetModal);
+    numetModal.addEventListener("click", (e) => { if (e.target === numetModal) closeNumetModal(); });
+    function isInsideNumetZone(nx, ny) { return nx >= NUMET_ZONE.xMin && nx <= NUMET_ZONE.xMax && ny >= NUMET_ZONE.yMin && ny <= NUMET_ZONE.yMax; }
+    function checkNumetFocus(nx, ny) { if (!lensEnabled || numetUnlockedThisOpen || numetModal.classList.contains("open")) return; if (isInsideNumetZone(nx, ny)) { if (!numetFocusTimer) { numetFocusTimer = setTimeout(() => { numetUnlockedThisOpen = true; numetFocusTimer = null; openNumetModal(); }, NUMET_FOCUS_MS); } } else if (numetFocusTimer) { clearTimeout(numetFocusTimer); numetFocusTimer = null; } }
+    function openNewsModal() { numetUnlockedThisOpen = false; clearTimeout(numetFocusTimer); numetFocusTimer = null; setModalCursorLock(false); playPageTurnSound(); newsModal.classList.add("open"); syncCursors(); }
+    function closeNewsModal() { clearTimeout(numetFocusTimer); numetFocusTimer = null; lensEnabled = false; lensToggleBtn.textContent = "Lupa: Off"; loupeLens.classList.remove("active"); hideWandForLoupe(false); newsModal.classList.remove("open"); syncCursors(); }
+    document.getElementById("openNewsFromGateBtn").addEventListener("click", openNewsModal);
+    document.getElementById("openNewsTopBtn").addEventListener("click", openNewsModal);
+    document.getElementById("closeNewsModalBtn").addEventListener("click", closeNewsModal);
+    newsModal.addEventListener("click", (e) => { if (e.target === newsModal) closeNewsModal(); });
+    lensToggleBtn.addEventListener("click", () => { lensEnabled = !lensEnabled; lensToggleBtn.textContent = lensEnabled ? "Lupa: On" : "Lupa: Off"; if (!lensEnabled) { clearTimeout(numetFocusTimer); numetFocusTimer = null; loupeLens.classList.remove("active"); hideWandForLoupe(false); } });
+
+    function getImageNormCoords(clientX, clientY) {
+      if (!coverImg.complete || !coverImg.naturalWidth) return null;
+      const rect = coverImg.getBoundingClientRect();
+      if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) return null;
+      const natRatio = coverImg.naturalWidth / coverImg.naturalHeight, boxRatio = rect.width / rect.height;
+      let drawW = rect.width, drawH = rect.height, offsetX = 0, offsetY = 0;
+      if (natRatio > boxRatio) { drawH = rect.width / natRatio; offsetY = (rect.height - drawH) / 2; } else { drawW = rect.height * natRatio; offsetX = (rect.width - drawW) / 2; }
+      const relX = clientX - rect.left - offsetX, relY = clientY - rect.top - offsetY;
+      if (relX < 0 || relX > drawW || relY < 0 || relY > drawH) return null;
+      return { relX, relY, drawW, drawH, nx: relX / drawW, ny: relY / drawH };
+    }
+    function updateLoupe(clientX, clientY) {
+      if (modalCursorLock || !lensEnabled || !newsModal.classList.contains("open")) { loupeLens.classList.remove("active"); hideWandForLoupe(false); return; }
+      const coords = getImageNormCoords(clientX, clientY);
+      if (!coords) { loupeLens.classList.remove("active"); hideWandForLoupe(false); return; }
+      lastNormPos = coords; checkNumetFocus(coords.nx, coords.ny); hideWandForLoupe(true); loupeLens.classList.add("active"); loupeLens.style.left = `${clientX}px`; loupeLens.style.top = `${clientY}px`;
+      const srcX = coords.nx * coverImg.naturalWidth, srcY = coords.ny * coverImg.naturalHeight, size = loupeCanvas.width, sw = (size / ZOOM) * (coverImg.naturalWidth / coords.drawW), sh = (size / ZOOM) * (coverImg.naturalHeight / coords.drawH);
+      lctx.clearRect(0, 0, size, size); lctx.fillStyle = "#e6dfd2"; lctx.fillRect(0, 0, size, size); lctx.drawImage(coverImg, srcX - sw / 2, srcY - sh / 2, sw, sh, 0, 0, size, size);
+    }
+    coverImg.addEventListener("pointermove", (e) => updateLoupe(e.clientX, e.clientY));
+    coverImg.addEventListener("click", (e) => { if (!lensEnabled || numetUnlockedThisOpen) return; const coords = getImageNormCoords(e.clientX, e.clientY) || lastNormPos; if (coords && isInsideNumetZone(coords.nx, coords.ny)) { numetUnlockedThisOpen = true; openNumetModal(); } });
+    coverImg.addEventListener("pointerleave", () => { clearTimeout(numetFocusTimer); numetFocusTimer = null; loupeLens.classList.remove("active"); hideWandForLoupe(false); });
+
+    document.getElementById("enterBtn").addEventListener("click", () => {
+      sfxOn = true;
+      soundToggleBtn.textContent = "SFX: On";
+      playPageTurnSound();
+      setTimeout(() => playClickTone(880, 0.07), 90);
+      playMusic();
+      welcomeGate.classList.add("hide");
+      openBirthdayModal();
+      syncCursors();
+    });
+    document.getElementById("reopenCoverBtn").addEventListener("click", () => { playPageTurnSound(); welcomeGate.classList.remove("hide"); syncCursors(); });
+
+    // Formulario + Lienzo (intacto)
+    let isAnonymous = false;
+    const namedBtn = document.getElementById("namedModeBtn"), anonBtn = document.getElementById("anonModeBtn"), senderInput = document.getElementById("sender"), selectedGift = document.getElementById("selectedGift");
+    namedBtn.addEventListener("click", () => { isAnonymous = false; namedBtn.classList.add("active"); anonBtn.classList.remove("active"); senderInput.disabled = false; });
+    anonBtn.addEventListener("click", () => { isAnonymous = true; anonBtn.classList.add("active"); namedBtn.classList.remove("active"); senderInput.value = ""; senderInput.disabled = true; });
+    document.querySelectorAll(".gift-option").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll(".gift-option").forEach((x) => x.classList.remove("active")); b.classList.add("active"); selectedGift.value = b.dataset.gift; playClickTone(740, 0.07); }));
+    ["sender", "message", "giftLink"].forEach((id) => document.getElementById(id).addEventListener("input", playKeyTone));
+
+    const canvas = document.getElementById("drawPad"), ctx = canvas.getContext("2d"), modal = document.getElementById("drawModal"), modalCanvas = document.getElementById("drawPadExpanded"), mctx = modalCanvas.getContext("2d"), modalToolbar = document.getElementById("modalDrawToolbar"), inlineToolbar = document.getElementById("inlineDrawToolbar"), colorPalette = document.getElementById("colorPalette");
+    let hasDrawing = false, tool = "pen", color = "#1b1918", brushSize = 4;
+    const penToolBtn = document.getElementById("penToolBtn"), eraserToolBtn = document.getElementById("eraserToolBtn"), brushSizeInput = document.getElementById("brushSizeInput"), clearPadBtn = document.getElementById("clearPadBtn"), expandDrawBtn = document.getElementById("expandDrawBtn"), closeDrawModalBtn = document.getElementById("closeDrawModalBtn");
+    function setTool(nextTool) { tool = nextTool; penToolBtn.classList.toggle("active", tool === "pen"); eraserToolBtn.classList.toggle("active", tool === "eraser"); pencilEl.style.opacity = tool === "eraser" ? "0.65" : "1"; }
+    penToolBtn.addEventListener("click", () => setTool("pen"));
+    eraserToolBtn.addEventListener("click", () => setTool("eraser"));
+    brushSizeInput.addEventListener("input", () => { brushSize = Number(brushSizeInput.value) || 4; });
+    document.querySelectorAll(".swatch").forEach((s) => s.addEventListener("click", () => { document.querySelectorAll(".swatch").forEach((x) => x.classList.remove("active")); s.classList.add("active"); color = s.dataset.color; setTool("pen"); }));
+    function clearAllDrawings() { ctx.clearRect(0, 0, canvas.width, canvas.height); mctx.clearRect(0, 0, modalCanvas.width, modalCanvas.height); hasDrawing = false; }
+    clearPadBtn.addEventListener("click", clearAllDrawings);
+    function attachDrawEvents(targetCanvas) {
+      const tctx = targetCanvas.getContext("2d"); let drawing = false;
+      const getPos = (e) => { const r = targetCanvas.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * targetCanvas.width, y: ((e.clientY - r.top) / r.height) * targetCanvas.height }; };
+      const applyStyle = () => { tctx.lineCap = "round"; tctx.lineJoin = "round"; if (tool === "eraser") { tctx.globalCompositeOperation = "destination-out"; tctx.strokeStyle = "rgba(0,0,0,1)"; tctx.lineWidth = Math.max(12, brushSize * 2.6); } else { tctx.globalCompositeOperation = "source-over"; tctx.strokeStyle = color; tctx.lineWidth = brushSize; } };
+      targetCanvas.addEventListener("pointerenter", () => { isOverDrawPad = true; syncCursors(); });
+      targetCanvas.addEventListener("pointermove", (e) => { isOverDrawPad = true; syncCursors(); if (!drawing) return; applyStyle(); const p = getPos(e); tctx.lineTo(p.x, p.y); tctx.stroke(); });
+      targetCanvas.addEventListener("pointerleave", () => { isOverDrawPad = false; syncCursors(); });
+      targetCanvas.addEventListener("pointerdown", (e) => { isOverDrawPad = true; syncCursors(); drawing = true; targetCanvas.setPointerCapture(e.pointerId); applyStyle(); const p = getPos(e); tctx.beginPath(); tctx.moveTo(p.x, p.y); tctx.lineTo(p.x + 0.01, p.y); tctx.stroke(); hasDrawing = true; });
+      const stop = () => { drawing = false; tctx.globalCompositeOperation = "source-over"; };
+      targetCanvas.addEventListener("pointerup", stop); targetCanvas.addEventListener("pointercancel", stop);
+    }
+    attachDrawEvents(canvas); attachDrawEvents(modalCanvas);
+    expandDrawBtn.addEventListener("click", () => { mctx.clearRect(0, 0, modalCanvas.width, modalCanvas.height); mctx.drawImage(canvas, 0, 0, modalCanvas.width, modalCanvas.height); modalToolbar.append(colorPalette, penToolBtn, eraserToolBtn, brushSizeInput.closest(".size-wrap"), clearPadBtn); expandDrawBtn.style.display = "none"; modal.classList.add("open"); });
+    closeDrawModalBtn.addEventListener("click", () => { isOverDrawPad = false; syncCursors(); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(modalCanvas, 0, 0, canvas.width, canvas.height); inlineToolbar.parentNode.insertBefore(colorPalette, inlineToolbar); inlineToolbar.insertBefore(penToolBtn, expandDrawBtn); inlineToolbar.insertBefore(eraserToolBtn, expandDrawBtn); inlineToolbar.insertBefore(brushSizeInput.closest(".size-wrap"), expandDrawBtn); inlineToolbar.appendChild(clearPadBtn); expandDrawBtn.style.display = ""; modal.classList.remove("open"); });
+    function exportCloudDrawing() { if (!hasDrawing) return null; const source = modal.classList.contains("open") ? modalCanvas : canvas; const small = document.createElement("canvas"); small.width = 440; small.height = 130; const sctx2 = small.getContext("2d"); sctx2.fillStyle = "#faf7f0"; sctx2.fillRect(0, 0, small.width, small.height); sctx2.drawImage(source, 0, 0, small.width, small.height); return small.toDataURL("image/jpeg", 0.78); }
+
+    // Glitch
+    const glitchTakeover = document.getElementById("glitchTakeover"), glitchGiantMsg = document.getElementById("glitchGiantMsg"), glitchSubMsg = document.getElementById("glitchSubMsg"), glitchChars = "░▒▓█̷̸̶§¿?!#@*";
+    const openDimensionsBtn = document.getElementById("openDimensionsBtn"), dimensionsModal = document.getElementById("dimensionsModal"), closeDimensionsBtn = document.getElementById("closeDimensionsBtn");
+    let glitchInterval = null;
+    function corruptText(txt, prob = 0.52) { return txt.split(" ").map((w) => (Math.random() < prob ? w.split("").map((ch) => (Math.random() < 0.42 ? ch + glitchChars[Math.floor(Math.random() * glitchChars.length)] : ch)).join("") : w)).join(" "); }
+    function closeDimensionsModal() { dimensionsModal.classList.remove("open"); stopGlitchFailureSound(); if (glitchTakeover.classList.contains("show")) startGlitchFailureSound(); setModalCursorLock(glitchTakeover.classList.contains("show")); }
+    openDimensionsBtn.addEventListener("click", () => { dimensionsModal.classList.add("open"); setModalCursorLock(true); startGlitchFailureSound(); });
+    closeDimensionsBtn.addEventListener("click", closeDimensionsModal);
+    dimensionsModal.addEventListener("click", (e) => { if (e.target === dimensionsModal) closeDimensionsModal(); });
+    function stopGlitchTakeover() { clearInterval(glitchInterval); dimensionsModal.classList.remove("open"); stopGlitchFailureSound(); glitchTakeover.classList.remove("show"); document.body.classList.remove("glitch-takeover"); setModalCursorLock(false); if (musicWasPlayingBeforeGlitch) { musicWasPlayingBeforeGlitch = false; playMusic(); } }
+    document.getElementById("closeGlitchBtn").addEventListener("click", stopGlitchTakeover);
+    function triggerGlitchWarning() {
+      const giant = "NO ACEPTES REGALOS DE NINGÚN EXTRAÑO!", sub = "CUIDADO NO ACEPTAR REGALOS DE CUALQUIER EXTRAÑO!";
+      stopGlitchTakeover();
+      musicWasPlayingBeforeGlitch = !bgAudio.paused || usingFallbackDrone;
+      if (musicWasPlayingBeforeGlitch) pauseMusic();
+      setModalCursorLock(true);
+      document.body.classList.add("glitch-takeover"); glitchTakeover.classList.add("show");
+      startGlitchFailureSound();
+      let ticks = 0;
+      glitchInterval = setInterval(() => {
+        glitchGiantMsg.textContent = corruptText(giant, 0.58);
+        glitchSubMsg.textContent = corruptText(sub, 0.45);
+        if (++ticks > 28) { clearInterval(glitchInterval); glitchGiantMsg.textContent = giant; glitchSubMsg.textContent = sub; }
+      }, 95);
+    }
+
+    // Bitácora
+    const esc = (v) => String(v).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    const isSafeUrl = (u) => /^https?:\/\//i.test(String(u || "").trim());
+    const notesWall = document.getElementById("notesWall"), LIKED_KEY = "chuchito_liked_notes_v1";
+    const getLikedSet = () => { try { return new Set(JSON.parse(localStorage.getItem(LIKED_KEY) || "[]")); } catch (_) { return new Set(); } };
+    const saveLikedSet = (s) => { try { localStorage.setItem(LIKED_KEY, JSON.stringify([...s])); } catch (_) {} };
+    async function loadLogbook() {
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/bitacora.json`); const data = await res.json();
+        const entries = data ? Object.entries(data).filter(([, it]) => it && typeof it === "object").sort((a, b) => (b[1].created_at || 0) - (a[1].created_at || 0)).slice(0, 30) : [];
+        const likedSet = getLikedSet();
+        notesWall.innerHTML = entries.length ? entries.map(([id, it]) => {
+          const likesCount = Number(it.likes || 0), isLiked = likedSet.has(id);
+          const commentsList = it.comments && typeof it.comments === "object" ? Object.values(it.comments).sort((a, b) => (a.created_at || 0) - (b.created_at || 0)) : [];
+          return `<article class="note" data-note-id="${esc(id)}"><div class="note-header"><strong>${esc(it.sender || "Anónimo")}</strong><span>${esc(it.gift || "Cartita")}</span></div><p style="margin:0;">${esc(it.message || "")}</p>${it.link && isSafeUrl(it.link) ? `<p style="margin:0.4rem 0 0;"><a href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">Ver enlace</a></p>` : ""}${it.drawing_url && /^data:image\/(jpeg|png);base64,/i.test(it.drawing_url) ? `<img class="note-cloud-img" src="${esc(it.drawing_url)}" alt="Dibujo en nube" />` : ""}<div class="note-actions"><button type="button" class="like-btn ${isLiked ? "liked" : ""}" data-like-id="${esc(id)}">${isLiked ? "♥" : "♡"} Me gusta (<span class="like-count">${likesCount}</span>)</button></div><div class="comments-box">${commentsList.map((c) => `<div class="comment-item"><span class="comment-author">${esc(c.author || "Anónimo")}:</span><span>${esc(c.text || "")}</span></div>`).join("")}</div><form class="comment-form" data-comment-id="${esc(id)}"><input type="text" class="comment-author-input" placeholder="Tu nombre" maxlength="40" /><input type="text" class="comment-text-input" placeholder="Escribe un comentario..." maxlength="240" required /><button type="submit" class="pill-btn">Comentar</button></form></article>`;
+        }).join("") : '<p style="text-align:center;color:var(--muted);">Sin cartas aún. ¡Sé el primero en dejar una!</p>';
+      } catch (_) { notesWall.innerHTML = '<p style="text-align:center;color:var(--muted);">No se pudo cargar la bitácora compartida.</p>'; }
+    }
+    notesWall.addEventListener("click", async (e) => {
+      const btn = e.target.closest(".like-btn"); if (!btn) return;
+      const id = btn.dataset.likeId, likedSet = getLikedSet(), alreadyLiked = likedSet.has(id), nextLiked = !alreadyLiked;
+      const countEl = btn.querySelector(".like-count"), nextCount = Math.max(0, Number(countEl?.textContent || 0) + (alreadyLiked ? -1 : 1));
+      playHeartPop(nextLiked); btn.disabled = true;
+      try { const res = await fetch(`${FIREBASE_DB_URL}/bitacora/${encodeURIComponent(id)}/likes.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(nextCount) }); if (!res.ok) throw new Error(); if (alreadyLiked) likedSet.delete(id); else likedSet.add(id); saveLikedSet(likedSet); btn.classList.toggle("liked", nextLiked); if (countEl) countEl.textContent = String(nextCount); btn.childNodes[0].textContent = nextLiked ? "♥ Me gusta (" : "♡ Me gusta ("; } catch (_) {} finally { btn.disabled = false; }
+    });
+    notesWall.addEventListener("submit", async (e) => {
+      const form = e.target.closest(".comment-form"); if (!form) return; e.preventDefault();
+      const id = form.dataset.commentId, author = (form.querySelector(".comment-author-input").value || "").trim() || "Anónimo", text = (form.querySelector(".comment-text-input").value || "").trim();
+      if (!text) return;
+      try { await fetch(`${FIREBASE_DB_URL}/bitacora/${encodeURIComponent(id)}/comments.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ author, text, created_at: Date.now() }) }); form.querySelector(".comment-text-input").value = ""; playClickTone(760, 0.06); await loadLogbook(); } catch (_) {}
+    });
+    loadLogbook();
+
+    document.getElementById("bdayForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const sender = isAnonymous ? "Anónimo" : (senderInput.value.trim() || "Anónimo"), gift = selectedGift.value, message = document.getElementById("message").value.trim(), rawLink = document.getElementById("giftLink").value.trim();
+      const link = isSafeUrl(rawLink) ? rawLink : null, drawing = exportCloudDrawing(), savePublic = document.getElementById("saveToLogbook").checked;
+      const btn = document.getElementById("submitBtn"), st = document.getElementById("statusMsg");
+      btn.disabled = true; st.className = "status"; st.textContent = "Enviando...";
+      let mailOk = false, fbOk = false;
+      try { const res = await fetch(FORMSPREE_URL, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ sender, gift, message, link, hasDrawing: Boolean(drawing) }) }); mailOk = res.ok; } catch (_) {}
+      if (savePublic) { try { const fbRes = await fetch(`${FIREBASE_DB_URL}/bitacora.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sender, gift, message, link, drawing_url: drawing, likes: 0, created_at: Date.now() }) }); if (fbRes.ok) { fbOk = true; await loadLogbook(); } } catch (_) {} }
+      if (fbOk || mailOk) { st.className = "status ok"; st.textContent = savePublic ? (fbOk ? "¡Listo! Guardado en la bitácora." : "Correo enviado.") : "¡Listo! Enviado por correo."; e.target.reset(); clearAllDrawings(); setTool("pen"); } else { st.className = "status err"; st.textContent = "No se pudo guardar."; }
+      triggerGlitchWarning(); btn.disabled = false;
+    });
+  </script>
+</body>
+</html>
