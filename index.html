@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Chuchito! · Diario de Bitácora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@0,600;1,500&family=Patrick+Hand&family=Lilita+One&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #171b26;
+      --paper: #efe9dc;
+      --card: #f7f3ea;
+      --ink: #1b1918;
+      --muted: #5a534c;
+      --line: #1b1918;
+      --accent: #d8c8ae;
+      --accent-2: #e7b89a;
+      --mint: #cdd9cf;
+      --overlay-bg: rgba(16, 18, 28, 0.92);
+      --flame-glow: rgba(255, 198, 92, 0.35);
+      --tree-shadow: rgba(9, 12, 18, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Patrick Hand", cursive, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.5s ease, color 0.35s ease;
+    }
+
+    @media (pointer: fine) {
+      body, button, a, input, textarea, [role="button"] { cursor: none !important; }
+      body.modal-cursor-lock,
+      body.modal-cursor-lock .numet-modal,
+      body.modal-cursor-lock .julieta-modal,
+      body.modal-cursor-lock .dimensions-modal,
+      body.modal-cursor-lock .glitch-takeover-overlay { cursor: auto !important; }
+      body.modal-cursor-lock button,
+      body.modal-cursor-lock a,
+      body.modal-cursor-lock [role="button"] { cursor: pointer !important; }
+    }
+
+    /* Fondo de parque */
+    .park-sky-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+      background: radial-gradient(circle at 78% 16%, rgba(255, 232, 178, 0.14), transparent 28%),
+        linear-gradient(180deg, #121726 0%, #1d2638 48%, #243335 76%, #18241d 100%);
+    }
+    .shooting-stars-canvas, .park-scene-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .park-canopy-left { transform-origin: 0% 70%; animation: parkBreezeLeft 11s ease-in-out infinite; }
+    .park-canopy-right { transform-origin: 100% 70%; animation: parkBreezeRight 12.5s ease-in-out infinite; }
+    @keyframes parkBreezeLeft { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(2deg) translateX(8px); } }
+    @keyframes parkBreezeRight { 0%, 100% { transform: rotate(1.3deg); } 50% { transform: rotate(-2.1deg) translateX(-8px); } }
+
+    /* Stickers */
+    .stickers-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .sticker {
+      position: absolute; width: var(--size, 74px); height: auto; opacity: 0.92;
+      filter: drop-shadow(0 0 0 #faf7f0) drop-shadow(2px 0 0 #faf7f0) drop-shadow(-2px 0 0 #faf7f0) drop-shadow(3px 5px 0 rgba(10, 12, 18, 0.35));
+      transform: rotate(var(--rot, 0deg)); animation: stickerFloat var(--dur, 7s) ease-in-out infinite; animation-delay: var(--delay, 0s);
+    }
+    @keyframes stickerFloat { 0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); } 50% { transform: translateY(-8px) rotate(calc(var(--rot, 0deg) + 3deg)); } }
+    @media (max-width: 640px) { .stickers-layer { display: none; } }
+
+    /* Pétalo rosa secreto */
+    .sticker-petal-btn {
+      pointer-events: auto; background: transparent; border: none; padding: 0;
+      position: fixed; right: 10.5%; bottom: 14%; width: 68px; height: 68px; z-index: 4;
+      filter: drop-shadow(0 0 0 #faf7f0) drop-shadow(2px 0 0 #faf7f0) drop-shadow(3px 5px 0 rgba(10, 12, 18, 0.35));
+      animation: petalPulse 2.8s ease-in-out infinite;
+    }
+    @keyframes petalPulse { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-7px) rotate(6deg); } }
+
+    /* Cursores */
+    .magic-wand-cursor { position: fixed; top: 0; left: 0; width: 56px; height: 56px; pointer-events: none; z-index: 12120; display: none; transform: translate(-12px, -10px); filter: drop-shadow(0 0 8px rgba(255, 214, 102, 0.85)); }
+    @media (pointer: fine) { .magic-wand-cursor.show { display: block; } }
+    .wand-star-spin { transform-box: fill-box; transform-origin: center; animation: wandStarPulse 1.4s ease-in-out infinite; }
+    @keyframes wandStarPulse { 0%, 100% { transform: scale(0.95) rotate(-8deg); } 50% { transform: scale(1.2) rotate(12deg); } }
+    .pencil-cursor { position: fixed; top: 0; left: 0; width: 34px; height: 34px; pointer-events: none; z-index: 12121; display: none; transform: translate(-4px, -30px); }
+    @media (pointer: fine) { .pencil-cursor.show { display: block; } }
+    body.modal-cursor-lock .magic-wand-cursor, body.modal-cursor-lock .pencil-cursor, body.modal-cursor-lock .loupe-lens { display: none !important; opacity: 0 !important; }
+
+    /* PORTADA INICIAL: Bienvenido a + DIARIO DE BITÁCORA con estrellas en las i */
+    .welcome-gate {
+      position: fixed; inset: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: center; padding: 1.25rem;
+      background: var(--overlay-bg); backdrop-filter: blur(6px);
+      transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+    }
+    .welcome-gate.hide { opacity: 0; transform: translateY(-14px); visibility: hidden; pointer-events: none; }
+
+    .intro-card {
+      width: min(560px, 95vw);
+      background: var(--paper); color: var(--ink);
+      border: 3.5px solid var(--line); box-shadow: 12px 12px 0 var(--line);
+      padding: 2.1rem 1.4rem 1.85rem; text-align: center;
+    }
+    .intro-kicker {
+      font-family: "Playfair Display", serif; font-style: italic;
+      font-size: clamp(1.05rem, 2.8vw, 1.35rem); letter-spacing: 0.08em;
+      color: var(--muted); margin: 0 0 0.35rem;
+    }
+    .intro-title {
+      font-family: "Lilita One", cursive;
+      font-size: clamp(2.15rem, 7.6vw, 3.85rem);
+      line-height: 1.02; letter-spacing: 0.04em; margin: 0;
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.35rem 0.65rem;
+    }
+    .star-i {
+      display: inline-flex; flex-direction: column; align-items: center;
+      line-height: 0.85; position: relative;
+    }
+    .star-dot {
+      width: 0.34em; height: 0.34em; margin-bottom: -0.08em;
+      animation: starTwinkle 1.7s ease-in-out infinite;
+    }
+    .star-dot.alt { animation-delay: 0.65s; }
+    @keyframes starTwinkle {
+      0%, 100% { transform: scale(0.88) rotate(-12deg); filter: drop-shadow(0 0 2px #ffcf56); }
+      50% { transform: scale(1.26) rotate(18deg); filter: drop-shadow(0 0 9px #ffe699); }
+    }
+
+    .cover-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; align-items: center; margin-top: 1.65rem; }
+    .enter-gate-btn, .news-gate-btn {
+      font-family: "Oswald", sans-serif; font-size: 1.12rem; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 0.72rem 1.45rem; border: 3px solid var(--line); color: var(--ink);
+      display: inline-flex; align-items: center; gap: 0.45rem; box-shadow: 4px 4px 0 var(--line);
+    }
+    .enter-gate-btn { background: var(--mint); }
+    .news-gate-btn { background: var(--accent-2); }
+    .enter-gate-btn:hover, .news-gate-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--line); }
+
+    /* MENÚ HUB CON GATITO SIAMÉS */
+    .hub-screen {
+      position: fixed; inset: 0; z-index: 45;
+      display: none; align-items: center; justify-content: center; padding: 1.2rem;
+      background: rgba(14, 17, 26, 0.94); backdrop-filter: blur(5px);
+    }
+    .hub-screen.open { display: flex; }
+    .hub-card {
+      width: min(680px, 96vw); background: var(--paper); color: var(--ink);
+      border: 3.5px solid var(--line); box-shadow: 11px 11px 0 var(--line);
+      padding: 1.35rem 1.25rem 1.45rem;
+    }
+    .hub-top {
+      display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: center;
+      background: var(--card); border: 2.5px solid var(--line); padding: 0.85rem 1rem; margin-bottom: 1.15rem;
+    }
+    @media (max-width: 560px) { .hub-top { grid-template-columns: 1fr; text-align: center; } }
+    .siamese-svg { width: 132px; height: auto; display: block; margin: 0 auto; }
+    .cat-paw-wave { transform-box: fill-box; transform-origin: 78% 72%; animation: pawWave 1.9s ease-in-out infinite; }
+    @keyframes pawWave { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-18deg) translateY(-3px); } 60% { transform: rotate(10deg); } }
+    .siamese-bubble {
+      background: #faf7f0; border: 2.5px solid var(--line); border-radius: 16px;
+      padding: 0.65rem 0.95rem; font-size: 1.28rem; line-height: 1.2; box-shadow: 3px 3px 0 var(--line);
+      min-height: 62px; display: flex; align-items: center;
+    }
+    .hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+    @media (max-width: 520px) { .hub-grid { grid-template-columns: 1fr; } }
+    .hub-btn {
+      font-family: "Oswald", sans-serif; font-size: 1.35rem; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 1.05rem 1rem; border: 3px solid var(--line); background: var(--card); color: var(--ink);
+      box-shadow: 5px 5px 0 var(--line); text-align: center; transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .hub-btn:hover, .hub-btn:focus-visible { transform: translate(-2px, -2px); background: var(--accent); box-shadow: 7px 7px 0 var(--line); outline: none; }
+    .hub-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; margin-top: 1.1rem; }
+
+    /* Views dentro de la bitácora */
+    .wrap { position: relative; z-index: 2; max-width: 780px; margin: 0 auto; padding: 1.2rem 1rem 3rem; display: none; }
+    .wrap.active { display: block; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; }
+    .pill-btn, .pill-link { font-family: "Patrick Hand", cursive; font-size: 1.05rem; padding: 0.4rem 0.9rem; border: 2.5px solid var(--line); background: var(--paper); color: var(--ink); text-decoration: none; box-shadow: 3px 3px 0 var(--line); display: inline-flex; align-items: center; gap: 0.35rem; }
+    .pill-btn.active { background: var(--accent); }
+    .pill-btn.danger { background: #f2c6c2; color: #1b1918; }
+    .section-view { display: none; }
+    .section-view.active { display: block; }
+
+    .panel { background: var(--paper); border: 3px solid var(--line); padding: 1.35rem; box-shadow: 6px 6px 0 var(--line); margin-bottom: 1.4rem; }
+    .panel-title { font-family: "Oswald", sans-serif; text-transform: uppercase; font-size: 1.7rem; margin: 0 0 0.8rem; }
+
+    /* Álbum de huevos de pascua */
+    .album-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+    .album-slot {
+      background: var(--card); border: 2.5px solid var(--line); box-shadow: 4px 4px 0 var(--line);
+      padding: 0.7rem; text-align: center; display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .album-slot img { width: 100%; height: 210px; object-fit: cover; border: 2px solid var(--line); background: #14121a; display: block; }
+    .album-locked {
+      height: 210px; border: 2.5px dashed var(--line); background: #e5decb;
+      display: grid; place-items: center; font-family: "Oswald", sans-serif; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted); font-size: 1.2rem;
+    }
+    .album-name { font-family: "Oswald", sans-serif; text-transform: uppercase; font-size: 1.08rem; }
+
+    /* Insignias */
+    .badges-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.85rem; }
+    .badge-card { background: var(--card); border: 2.5px solid var(--line); padding: 0.85rem; box-shadow: 4px 4px 0 var(--line); }
+    .badge-card.unlocked { background: var(--mint); }
+    .badge-card.locked { opacity: 0.65; }
+
+    /* Modales */
+    .news-modal, .draw-modal { position: fixed; inset: 0; z-index: 12050; display: none; align-items: center; justify-content: center; padding: 1rem; background: rgba(10, 10, 12, 0.88); backdrop-filter: blur(4px); }
+    .news-modal.open, .draw-modal.open { display: flex; }
+    .news-modal-card, .draw-modal-card { width: min(560px, 95vw); max-height: 92vh; overflow: auto; background: var(--paper); border: 3px solid var(--line); box-shadow: 10px 10px 0 var(--line); padding: 1rem; }
+    .cover-frame { position: relative; background: #e6dfd2; border: 3px solid var(--line); padding: 0.45rem; }
+    .cover-frame img { width: 100%; max-height: 58vh; object-fit: contain; display: block; touch-action: none; user-select: none; }
+    .news-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.75rem; align-items: center; }
+
+    .loupe-lens { position: fixed; width: 240px; height: 240px; pointer-events: none; z-index: 12100; display: none; transform: translate(-130px, -130px); }
+    .loupe-lens.active { display: block; }
+    .loupe-lens canvas { position: absolute; left: 10px; top: 10px; width: 240px; height: 240px; border-radius: 50%; clip-path: circle(104px at 120px 120px); }
+    .loupe-frame-svg { position: absolute; left: -10px; top: -10px; width: 300px; height: 300px; overflow: visible; }
+
+    .julieta-modal, .dimensions-modal, .numet-modal { position: fixed; inset: 0; z-index: 12500; display: none; place-items: center; padding: 1rem; background: rgba(5, 4, 9, 0.92); backdrop-filter: blur(4px); }
+    .julieta-modal.open, .dimensions-modal.open, .numet-modal.open { display: grid; }
+    .julieta-card { width: min(470px, 94vw); background: #fff6f9; color: #241922; border: 3.5px solid #1b1918; box-shadow: 10px 10px 0 #f3b6cc; padding: 1.25rem; text-align: center; }
+    .julieta-card img, .dimensions-card img, .numet-card img { width: 100%; max-height: 55dvh; object-fit: contain; display: block; }
+    .dimensions-card, .numet-card { width: min(500px, 95vw); background: #09080d; color: #f5eaff; border: 3px solid #c77dff; padding: 1.25rem; text-align: center; }
+
+    .glitch-takeover-overlay { position: fixed; inset: 0; z-index: 12180; display: none; place-items: center; padding: 1.5rem; background: rgba(8, 8, 10, 0.96); }
+    .glitch-takeover-overlay.show { display: grid; }
+    .glitch-takeover-box { width: min(760px, 94vw); text-align: center; padding: 1.4rem; border: 3px solid #f2ece1; background: #121215; color: #f6f1e7; }
+    .glitch-actions { margin-top: 1.1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; }
+    .glitch-close-btn { font-family: monospace; padding: 0.5rem 1.1rem; border: 2px solid #f6f1e7; background: #222; color: #fff; }
+    .glitch-secret-btn { font-family: monospace; font-weight: 700; padding: 0.52rem 1.15rem; border: 2px solid #d46aff; background: #1b0b24; color: #f4d6ff; }
+
+    /* Form y bitácora */
+    .music-bar { display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem; align-items: center; background: var(--paper); border: 3px solid var(--line); padding: 0.7rem 0.95rem; box-shadow: 5px 5px 0 var(--line); margin-bottom: 1.15rem; }
+    .play-btn { font-family: "Oswald", sans-serif; text-transform: uppercase; padding: 0.45rem 0.85rem; border: 2.5px solid var(--line); background: var(--accent); }
+    input[type="range"].seek-bar { width: 100%; accent-color: var(--line); }
+    .row-mode, .gifts, .palette { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    label { display: block; font-size: 1.15rem; margin: 0.8rem 0 0.25rem; }
+    input[type="text"], input[type="url"], textarea { width: 100%; font-family: "Patrick Hand", cursive; font-size: 1.15rem; color: var(--ink); background: var(--card); border: 2.5px solid var(--line); padding: 0.6rem 0.8rem; }
+    .mode-btn, .gift-option { font-family: "Patrick Hand", cursive; font-size: 1.08rem; padding: 0.42rem 0.85rem; border: 2.5px solid var(--line); background: var(--card); }
+    .mode-btn.active, .gift-option.active { background: var(--accent); box-shadow: 3px 3px 0 var(--line); }
+    .draw-toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem; }
+    .cloud-canvas-wrap { background: #faf7f0; border: 2.5px dashed var(--line); padding: 0.4rem; }
+    canvas#drawPad, canvas#drawPadExpanded { width: 100%; display: block; touch-action: none; background: #faf7f0; }
+    canvas#drawPad { height: 185px; }
+    canvas#drawPadExpanded { height: min(60vh, 480px); }
+    .swatch { width: 28px; height: 28px; border-radius: 50%; border: 2.5px solid var(--line); }
+    .swatch.active { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--line); }
+    .submit-btn { margin-top: 1rem; width: 100%; font-family: "Oswald", sans-serif; text-transform: uppercase; font-size: 1.3rem; padding: 0.65rem 1rem; border: 3px solid var(--line); background: var(--accent-2); box-shadow: 5px 5px 0 var(--line); }
+    .notes-wall { display: grid; gap: 0.85rem; }
+    .note { background: var(--card); border: 2.5px solid var(--line); padding: 0.9rem 1rem; box-shadow: 4px 4px 0 var(--line); }
+    .note-header { display: flex; justify-content: space-between; border-bottom: 1.5px dashed rgba(120,120,150,0.45); padding-bottom: 0.3rem; margin-bottom: 0.45rem; }
+    .note-cloud-img { margin-top: 0.6rem; max-width: 100%; border: 2px solid var(--line); background: #faf7f0; }
+  </style>
+</head>
+<body>
+  <div class="park-sky-bg" aria-hidden="true">
+    <canvas class="shooting-stars-canvas" id="shootingStarsCanvas"></canvas>
+    <svg class="park-scene-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+      <circle cx="1180" cy="145" r="34" fill="#fff6dc" opacity="0.72" />
+      <path d="M0,630 Q360,550 720,625 T1440,605 L1440,900 L0,900 Z" fill="#1d312a" opacity="0.88" />
+      <g class="park-canopy-left"><ellipse cx="90" cy="435" rx="145" ry="95" fill="var(--tree-shadow)" /></g>
+      <g class="park-canopy-right"><ellipse cx="1345" cy="430" rx="150" ry="98" fill="var(--tree-shadow)" /></g>
+    </svg>
+  </div>
+
+  <div class="stickers-layer" aria-hidden="true">
+    <svg class="sticker" style="left:2.5%;top:14%;--size:64px;--rot:-12deg;--dur:6.5s;" viewBox="0 0 80 80"><polygon points="40,8 49,28 71,31 55,46 59,68 40,57 21,68 25,46 9,31 31,28" fill="#ffe17d" stroke="#1b1918" stroke-width="3.2" /></svg>
+    <svg class="sticker" style="right:3%;top:16%;--size:80px;--rot:8deg;--dur:8.5s;" viewBox="0 0 110 70"><path d="M28,54 H82 A16,16 0 0,0 84,23 A22,22 0 0,0 43,19 A18,18 0 0,0 28,54 Z" fill="#eef6ff" stroke="#1b1918" stroke-width="3.2" /></svg>
+  </div>
+
+  <button type="button" class="sticker-petal-btn" id="pinkPetalBtn" aria-label="Pétalo rosa secreto">
+    <svg viewBox="0 0 80 80"><path d="M40 8 C62 18 70 44 40 72 C10 44 18 18 40 8 Z" fill="#ff9ec4" stroke="#1b1918" stroke-width="3.4" /></svg>
+  </button>
+
+  <!-- Cursores -->
+  <div class="magic-wand-cursor" id="magicWandCursor" aria-hidden="true">
+    <svg viewBox="0 0 64 64"><line x1="12" y1="54" x2="36" y2="30" stroke="#f5e6c8" stroke-width="6" stroke-linecap="round" /><g class="wand-star-spin"><polygon points="44,8 48,18 59,19 50,26 53,37 44,31 35,37 38,26 29,19 40,18" fill="#ffe066" stroke="#1b1918" stroke-width="2" /></g></svg>
+  </div>
+  <div class="pencil-cursor" id="pencilCursor" aria-hidden="true">
+    <svg viewBox="0 0 40 40"><path d="M8 32 L11 22 L29 4 L36 11 L18 29 Z" fill="#ffd56b" stroke="#1b1918" stroke-width="2.4" /></svg>
+  </div>
+
+  <!-- 1. INICIO: Bienvenido a + DIARIO DE BITÁCORA con estrellas en las "i" -->
+  <div class="welcome-gate" id="welcomeGate">
+    <div class="intro-card">
+      <p class="intro-kicker">Bienvenido a</p>
+      <h1 class="intro-title" aria-label="DIARIO DE BITÁCORA">
+        <span>
+          D<span class="star-i"><svg class="star-dot" viewBox="0 0 24 24"><polygon points="12,1 15,8.5 23,9.2 17,14.5 18.8,22.5 12,18.2 5.2,22.5 7,14.5 1,9.2 9,8.5" fill="#ffd56b" stroke="#1b1918" stroke-width="2" /></svg>ı</span>AR<span class="star-i"><svg class="star-dot alt" viewBox="0 0 24 24"><polygon points="12,1 15,8.5 23,9.2 17,14.5 18.8,22.5 12,18.2 5.2,22.5 7,14.5 1,9.2 9,8.5" fill="#ffe599" stroke="#1b1918" stroke-width="2" /></svg>ı</span>O
+        </span>
+        <span>DE</span>
+        <span>
+          B<span class="star-i"><svg class="star-dot" viewBox="0 0 24 24"><polygon points="12,1 15,8.5 23,9.2 17,14.5 18.8,22.5 12,18.2 5.2,22.5 7,14.5 1,9.2 9,8.5" fill="#ffd56b" stroke="#1b1918" stroke-width="2" /></svg>ı</span>TÁCORA
+        </span>
+      </h1>
+      <div class="cover-actions">
+        <button type="button" class="enter-gate-btn" id="enterDiaryBtn">Entrar a diario</button>
+        <button type="button" class="news-gate-btn" id="openNewsFromGateBtn">! Noticia del día</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. MENÚ HUB CON GATITO SIAMÉS -->
+  <div class="hub-screen" id="hubScreen" role="dialog" aria-modal="true" aria-label="Menú principal">
+    <div class="hub-card">
+      <div class="hub-top">
+        <svg class="siamese-svg" id="hubSiameseCat" viewBox="0 0 240 220" role="img" aria-label="Gato siamés guía">
+          <path d="M178 168 Q224 152 214 112 Q208 92 195 100" fill="none" stroke="#3a2f2d" stroke-width="14" stroke-linecap="round" />
+          <ellipse cx="122" cy="156" rx="54" ry="44" fill="#f3e6cf" stroke="#1b1918" stroke-width="3.5" />
+          <g class="cat-paw-wave"><ellipse cx="182" cy="126" rx="14" ry="18" transform="rotate(28 182 126)" fill="#3a2f2d" stroke="#1b1918" stroke-width="3" /></g>
+          <polygon points="66,94 60,36 108,68" fill="#3a2f2d" stroke="#1b1918" stroke-width="3.5" />
+          <polygon points="174,94 180,36 132,68" fill="#3a2f2d" stroke="#1b1918" stroke-width="3.5" />
+          <ellipse cx="120" cy="96" rx="60" ry="48" fill="#f5ead6" stroke="#1b1918" stroke-width="3.5" />
+          <path d="M80 86 Q120 66 160 86 Q158 134 120 140 Q82 134 80 86 Z" fill="#3a2f2d" opacity="0.92" />
+          <ellipse cx="120" cy="116" rx="22" ry="15" fill="#f5ead6" />
+          <polygon points="114,108 126,108 120,115" fill="#e299a4" />
+          <path d="M92 94 Q100 84 108 94" fill="none" stroke="#8fd3f4" stroke-width="4" stroke-linecap="round" />
+          <path d="M132 94 Q140 84 148 94" fill="none" stroke="#8fd3f4" stroke-width="4" stroke-linecap="round" />
+        </svg>
+        <div class="siamese-bubble" id="hubCatBubble">Pon el cursor sobre una opción para escuchar al gatito.</div>
+      </div>
+
+      <div class="hub-grid">
+        <button type="button" class="hub-btn" data-target="carta" data-tip="Ya escribiste la carta a chuchito?">CREAR CARTA</button>
+        <button type="button" class="hub-btn" data-target="album" data-tip="Aqui encontraras las ilustraciones que descubras">ALBUM</button>
+        <button type="button" class="hub-btn" data-target="demos" data-tip="Canciones echas con sentimiento, quisiera escuchar?">DEMOS</button>
+        <button type="button" class="hub-btn" data-target="insignias" data-tip="Ya has coleccionado todas las insignias? echa un vistazo!">INSIGNIAS</button>
+      </div>
+
+      <div class="hub-footer">
+        <button type="button" class="pill-btn" id="backToIntroBtn">← Volver al inicio</button>
+        <button type="button" class="pill-btn" id="openNewsFromHubBtn">! Noticia del día</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALES SECRETOS -->
+  <div class="julieta-modal" id="julietaModal" role="dialog" aria-modal="true">
+    <div class="julieta-card">
+      <h3>¡FELICIDADES HAS ENCONTRADO FRAGMENTOS DE JULIETA!</h3>
+      <img src="./julieta.png" alt="Fragmentos de Julieta" />
+      <button type="button" class="pill-btn active" style="margin-top:0.85rem;" id="closeJulietaModalBtn">Guardar en álbum</button>
+    </div>
+  </div>
+
+  <div class="numet-modal" id="numetModal" role="dialog" aria-modal="true">
+    <div class="numet-card">
+      <h3>¡FELICIDADES DETECTIVE HAS ENCONTRADO FRAGMENTO DE NUMET!</h3>
+      <img src="./numetvol2.jpg" alt="Fragmento de NUMET" />
+      <button type="button" class="pill-btn active" style="margin-top:0.85rem;" id="closeNumetModalBtn">Cerrar archivo</button>
+    </div>
+  </div>
+
+  <div class="dimensions-modal" id="dimensionsModal" role="dialog" aria-modal="true">
+    <div class="dimensions-card">
+      <h3>¡FELICIDADES HAS ENCONTRADO FRAGMENTOS DE "OTRAS DIMENSIONES"!</h3>
+      <img src="./otrasdimensiones.jpg" alt="Fragmentos de Otras Dimensiones" />
+      <button type="button" class="pill-btn active" style="margin-top:0.85rem;" id="closeDimensionsBtn">Cerrar señal</button>
+    </div>
+  </div>
+
+  <div class="news-modal" id="newsModal" role="dialog" aria-modal="true">
+    <div class="news-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem;">
+        <h3 style="margin:0;font-family:'Oswald',sans-serif;">! Noticia del día</h3>
+        <button type="button" class="pill-btn active" id="closeNewsModalBtn">Cerrar</button>
+      </div>
+      <div class="cover-frame"><img id="coverImg" src="./noticia.png" alt="Noticia del día" /></div>
+      <div class="news-actions">
+        <button type="button" class="pill-btn" id="lensToggleBtn">Lupa: Off</button>
+        <a class="pill-link" href="./noticia.png" download="noticia-chuchito.png">Descargar imagen</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="loupe-lens" id="loupeLens" aria-hidden="true">
+    <canvas id="loupeCanvas" width="240" height="240"></canvas>
+    <svg class="loupe-frame-svg" viewBox="0 0 300 300">
+      <circle cx="130" cy="130" r="104" fill="none" stroke="#1b1918" stroke-width="12" />
+      <rect x="202" y="196" width="86" height="24" rx="10" transform="rotate(45 202 196)" fill="#2b2623" stroke="#1b1918" stroke-width="6" />
+    </svg>
+  </div>
+
+  <div class="glitch-takeover-overlay" id="glitchTakeover" role="alert">
+    <div class="glitch-takeover-box">
+      <p style="font-family:'Oswald',sans-serif;font-size:2.4rem;margin:0;">NO ACEPTES REGALOS DE NINGÚN EXTRAÑO!</p>
+      <div class="glitch-actions">
+        <button type="button" class="glitch-close-btn" id="closeGlitchBtn">Restaurar edición</button>
+        <button type="button" class="glitch-secret-btn" id="openDimensionsBtn">%!$%#</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="draw-modal" id="drawModal" role="dialog" aria-modal="true">
+    <div class="draw-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;font-family:'Oswald',sans-serif;">Lienzo expandido</h3>
+        <button type="button" class="pill-btn active" id="closeDrawModalBtn">Listo / Cerrar</button>
+      </div>
+      <div class="draw-toolbar" id="modalDrawToolbar"></div>
+      <canvas id="drawPadExpanded" width="900" height="460"></canvas>
+    </div>
+  </div>
+
+  <!-- 3. CONTENIDO POR SECCIÓN -->
+  <div class="wrap" id="appWrap">
+    <div class="topbar">
+      <button type="button" class="pill-btn active" id="openHubBtn">☰ Menú</button>
+      <button type="button" class="pill-btn" id="openNewsTopBtn">! Noticia del día</button>
+      <button type="button" class="pill-btn" id="soundToggleBtn">SFX: On</button>
+    </div>
+
+    <!-- CREAR CARTA -->
+    <section class="section-view active" id="view-carta">
+      <div class="panel">
+        <h2 class="panel-title">Crear carta para Chuchito</h2>
+        <form id="bdayForm">
+          <div class="row-mode">
+            <button type="button" class="mode-btn active" id="namedModeBtn">Con nombre</button>
+            <button type="button" class="mode-btn" id="anonModeBtn">Anónimo</button>
+          </div>
+          <label for="sender">¿Quién manda?</label>
+          <input type="text" id="sender" placeholder="Tu nombre o apodo" />
+          <label>Elige un regalito</label>
+          <div class="gifts">
+            <button type="button" class="gift-option active" data-gift="Pastelito">🎂 Pastelito</button>
+            <button type="button" class="gift-option" data-gift="Cartita">💌 Cartita</button>
+            <button type="button" class="gift-option" data-gift="Estrellita">⭐ Estrellita</button>
+            <button type="button" class="gift-option" data-gift="Cafecito">☕ Cafecito</button>
+            <button type="button" class="gift-option" data-gift="Sorpresa">🎁 Sorpresa</button>
+          </div>
+          <input type="hidden" id="selectedGift" value="Pastelito" />
+          <label for="message">Mensaje</label>
+          <textarea id="message" rows="5" required placeholder="Escríbele algo bonito..."></textarea>
+          <label for="giftLink">Enlace opcional</label>
+          <input type="url" id="giftLink" placeholder="https://..." />
+          <label>Dibujo en nube</label>
+          <div class="palette" id="colorPalette" style="margin-bottom:0.5rem;">
+            <button type="button" class="swatch active" data-color="#1b1918" style="background:#1b1918;"></button>
+            <button type="button" class="swatch" data-color="#9e2a4b" style="background:#9e2a4b;"></button>
+            <button type="button" class="swatch" data-color="#4c3f7a" style="background:#4c3f7a;"></button>
+            <button type="button" class="swatch" data-color="#2c6e63" style="background:#2c6e63;"></button>
+          </div>
+          <div class="draw-toolbar" id="inlineDrawToolbar">
+            <button type="button" class="pill-btn active" id="penToolBtn">✏️ Pincel</button>
+            <button type="button" class="pill-btn" id="eraserToolBtn">🧼 Goma</button>
+            <button type="button" class="pill-btn" id="expandDrawBtn">⛶ Expandir</button>
+            <button type="button" class="pill-btn danger" id="clearPadBtn">🗑️ Borrar</button>
+          </div>
+          <div class="cloud-canvas-wrap"><canvas id="drawPad" width="680" height="185"></canvas></div>
+          <label style="display:flex;gap:0.5rem;align-items:center;"><input type="checkbox" id="saveToLogbook" checked /> Guardar en la bitácora pública</label>
+          <button type="submit" class="submit-btn" id="submitBtn">Enviar dedicatoria</button>
+          <div id="statusMsg" style="margin-top:0.65rem;text-align:center;"></div>
+        </form>
+      </div>
+      <div class="panel">
+        <h2 class="panel-title">Bitácora de Cumpleaños</h2>
+        <div class="notes-wall" id="notesWall">Cargando...</div>
+      </div>
+    </section>
+
+    <!-- ÁLBUM DE HUEVOS DE PASCUA -->
+    <section class="section-view" id="view-album">
+      <div class="panel">
+        <h2 class="panel-title">Álbum de ilustraciones</h2>
+        <div class="album-grid" id="albumGrid"></div>
+      </div>
+    </section>
+
+    <!-- DEMOS -->
+    <section class="section-view" id="view-demos">
+      <div class="panel">
+        <h2 class="panel-title">Demos</h2>
+        <div class="music-bar">
+          <button type="button" class="play-btn" id="musicPlayBtn">Play</button>
+          <div>
+            <div><strong>yo quiero decirte ft morrito (demo)</strong></div>
+            <input type="range" class="seek-bar" id="musicSeek" min="0" max="100" value="0" step="0.1" />
+            <small id="musicTime">0:00 / 0:00</small>
+          </div>
+          <button type="button" class="pill-btn" id="musicMuteBtn">Vol: On</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSIGNIAS -->
+    <section class="section-view" id="view-insignias">
+      <div class="panel">
+        <h2 class="panel-title">Insignias</h2>
+        <div class="badges-grid" id="badgesGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const FORMSPREE_URL = "https://formspree.io/f/mzegkadl";
+    const FIREBASE_DB_URL = "https://hbd-chuchito-default-rtdb.firebaseio.com";
+    const SONG_SRC = "./yoquierodecirtedemo.mp3";
+    const EGGS_KEY = "chuchito_found_eggs_v1";
+    const LETTER_SENT_KEY = "chuchito_letter_sent_v1";
+
+    const EGG_CATALOG = [
+      { id: "julieta", title: "Fragmentos de Julieta", img: "./julieta.png" },
+      { id: "numet", title: "Fragmento de NUMET", img: "./numetvol2.jpg" },
+      { id: "dimensiones", title: "Otras Dimensiones", img: "./otrasdimensiones.jpg" }
+    ];
+
+    const getFoundEggs = () => {
+      try { return new Set(JSON.parse(localStorage.getItem(EGGS_KEY) || "[]")); } catch (_) { return new Set(); }
+    };
+    function unlockEgg(id) {
+      const set = getFoundEggs();
+      set.add(id);
+      try { localStorage.setItem(EGGS_KEY, JSON.stringify([...set])); } catch (_) {}
+      renderAlbum();
+      renderBadges();
+    }
+
+    function renderAlbum() {
+      const found = getFoundEggs();
+      document.getElementById("albumGrid").innerHTML = EGG_CATALOG.map((egg) => {
+        const unlocked = found.has(egg.id);
+        return `
+          <div class="album-slot">
+            ${unlocked
+              ? `<img src="${egg.img}" alt="${egg.title}" />`
+              : `<div class="album-locked">Por descubrir</div>`}
+            <div class="album-name">${unlocked ? egg.title : "Por descubrir"}</div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderBadges() {
+      const found = getFoundEggs();
+      const sentLetter = localStorage.getItem(LETTER_SENT_KEY) === "1";
+      const badges = [
+        { name: "Carta enviada", desc: "Dejaste una dedicatoria para Chuchito.", ok: sentLetter },
+        { name: "Pétalo de Julieta", desc: "Encontraste el pétalo rosa secreto.", ok: found.has("julieta") },
+        { name: "Detective NUMET", desc: "Enfocaste la viñeta oculta con la lupa.", ok: found.has("numet") },
+        { name: "Señal Dimensional", desc: "Abriste el portal %!$%#.", ok: found.has("dimensiones") }
+      ];
+      document.getElementById("badgesGrid").innerHTML = badges.map((b) => `
+        <div class="badge-card ${b.ok ? "unlocked" : "locked"}">
+          <strong>${b.ok ? "★" : "☆"} ${b.name}</strong>
+          <p style="margin:0.35rem 0 0;">${b.ok ? b.desc : "Aún por desbloquear."}</p>
+        </div>`).join("");
+    }
+
+    renderAlbum();
+    renderBadges();
+
+    // Navegación Inicio -> Menú Hub -> Secciones
+    const welcomeGate = document.getElementById("welcomeGate");
+    const hubScreen = document.getElementById("hubScreen");
+    const appWrap = document.getElementById("appWrap");
+    const hubCatBubble = document.getElementById("hubCatBubble");
+
+    function showSection(name) {
+      document.querySelectorAll(".section-view").forEach((v) => v.classList.toggle("active", v.id === `view-${name}`));
+      hubScreen.classList.remove("open");
+      appWrap.classList.add("active");
+    }
+
+    document.getElementById("enterDiaryBtn").addEventListener("click", () => {
+      welcomeGate.classList.add("hide");
+      hubScreen.classList.add("open");
+    });
+    document.getElementById("backToIntroBtn").addEventListener("click", () => {
+      hubScreen.classList.remove("open");
+      welcomeGate.classList.remove("hide");
+    });
+    document.getElementById("openHubBtn").addEventListener("click", () => hubScreen.classList.add("open"));
+
+    document.querySelectorAll(".hub-btn").forEach((btn) => {
+      const showTip = () => { hubCatBubble.textContent = btn.dataset.tip; };
+      btn.addEventListener("pointerenter", showTip);
+      btn.addEventListener("focus", showTip);
+      btn.addEventListener("click", () => showSection(btn.dataset.target));
+    });
+
+    // Cursores & lock
+    const wandEl = document.getElementById("magicWandCursor"), pencilEl = document.getElementById("pencilCursor");
+    const loupeLens = document.getElementById("loupeLens"), coverImg = document.getElementById("coverImg"), loupeCanvas = document.getElementById("loupeCanvas"), lctx = loupeCanvas.getContext("2d");
+    let isOverDrawPad = false, modalCursorLock = false, lastSparkle = 0;
+    const skyCanvas = document.getElementById("shootingStarsCanvas"), sctx = skyCanvas.getContext("2d");
+    let sparkles = [];
+    function resizeSky() { skyCanvas.width = window.innerWidth; skyCanvas.height = window.innerHeight; }
+    window.addEventListener("resize", resizeSky); resizeSky();
+
+    function syncCursors() {
+      if (!window.matchMedia("(pointer: fine)").matches) return;
+      if (modalCursorLock) { wandEl.classList.remove("show"); pencilEl.classList.remove("show"); return; }
+      pencilEl.classList.toggle("show", isOverDrawPad);
+      wandEl.classList.toggle("show", !isOverDrawPad);
+    }
+    function setModalCursorLock(locked) {
+      modalCursorLock = Boolean(locked);
+      document.body.classList.toggle("modal-cursor-lock", modalCursorLock);
+      if (modalCursorLock) loupeLens.classList.remove("active");
+      syncCursors();
+    }
+    if (window.matchMedia("(pointer: fine)").matches) {
+      window.addEventListener("pointermove", (e) => {
+        wandEl.style.left = `${e.clientX}px`; wandEl.style.top = `${e.clientY}px`;
+        pencilEl.style.left = `${e.clientX}px`; pencilEl.style.top = `${e.clientY}px`;
+        syncCursors();
+        const now = performance.now();
+        if (!modalCursorLock && !isOverDrawPad && now - lastSparkle > 42) {
+          lastSparkle = now;
+          sparkles.push({ x: e.clientX + 24, y: e.clientY + 12, vx: (Math.random() - 0.5) * 1.3, vy: -1, alpha: 1 });
+        }
+      });
+    }
+    (function loopSky() {
+      sctx.clearRect(0, 0, skyCanvas.width, skyCanvas.height);
+      sparkles = sparkles.filter((s) => s.alpha > 0.04);
+      for (const s of sparkles) { s.x += s.vx; s.y += s.vy; s.alpha -= 0.04; sctx.fillStyle = `rgba(255,228,128,${s.alpha})`; sctx.beginPath(); sctx.arc(s.x, s.y, 2.8, 0, Math.PI * 2); sctx.fill(); }
+      requestAnimationFrame(loopSky);
+    })();
+
+    // Modales de huevos + álbum
+    const julietaModal = document.getElementById("julietaModal"), numetModal = document.getElementById("numetModal"), dimensionsModal = document.getElementById("dimensionsModal"), newsModal = document.getElementById("newsModal"), glitchTakeover = document.getElementById("glitchTakeover");
+    document.getElementById("pinkPetalBtn").addEventListener("click", () => { unlockEgg("julieta"); setModalCursorLock(true); julietaModal.classList.add("open"); });
+    document.getElementById("closeJulietaModalBtn").addEventListener("click", () => { julietaModal.classList.remove("open"); setModalCursorLock(false); });
+    document.getElementById("closeNumetModalBtn").addEventListener("click", () => { numetModal.classList.remove("open"); setModalCursorLock(false); });
+    document.getElementById("openDimensionsBtn").addEventListener("click", () => { unlockEgg("dimensiones"); dimensionsModal.classList.add("open"); setModalCursorLock(true); });
+    document.getElementById("closeDimensionsBtn").addEventListener("click", () => { dimensionsModal.classList.remove("open"); setModalCursorLock(glitchTakeover.classList.contains("show")); });
+    document.getElementById("closeGlitchBtn").addEventListener("click", () => { glitchTakeover.classList.remove("show"); setModalCursorLock(false); });
+
+    let lensEnabled = false, numetTimer = null;
+    const openNews = () => { setModalCursorLock(false); newsModal.classList.add("open"); };
+    document.getElementById("openNewsFromGateBtn").addEventListener("click", openNews);
+    document.getElementById("openNewsFromHubBtn").addEventListener("click", openNews);
+    document.getElementById("openNewsTopBtn").addEventListener("click", openNews);
+    document.getElementById("closeNewsModalBtn").addEventListener("click", () => { lensEnabled = false; loupeLens.classList.remove("active"); newsModal.classList.remove("open"); });
+    document.getElementById("lensToggleBtn").addEventListener("click", (e) => { lensEnabled = !lensEnabled; e.target.textContent = lensEnabled ? "Lupa: On" : "Lupa: Off"; if (!lensEnabled) loupeLens.classList.remove("active"); });
+    coverImg.addEventListener("pointermove", (e) => {
+      if (!lensEnabled || modalCursorLock) return;
+      const r = coverImg.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height;
+      loupeLens.classList.add("active"); loupeLens.style.left = `${e.clientX}px`; loupeLens.style.top = `${e.clientY}px`;
+      if (coverImg.naturalWidth) {
+        const sx = nx * coverImg.naturalWidth, sy = ny * coverImg.naturalHeight;
+        lctx.clearRect(0, 0, 240, 240);
+        lctx.drawImage(coverImg, sx - 50, sy - 50, 100, 100, 0, 0, 240, 240);
+      }
+      if (nx >= 0.54 && nx <= 0.78 && ny >= 0.60 && ny <= 0.76 && !numetTimer) {
+        numetTimer = setTimeout(() => {
+          numetTimer = null; lensEnabled = false; loupeLens.classList.remove("active");
+          unlockEgg("numet"); setModalCursorLock(true); numetModal.classList.add("open");
+        }, 450);
+      }
+    });
+    coverImg.addEventListener("pointerleave", () => { clearTimeout(numetTimer); numetTimer = null; loupeLens.classList.remove("active"); });
+
+    // Música
+    const bgAudio = new Audio(SONG_SRC); bgAudio.loop = true; bgAudio.volume = 0.35;
+    document.getElementById("musicPlayBtn").addEventListener("click", (e) => { if (bgAudio.paused) { bgAudio.play().catch(() => {}); e.target.textContent = "Pause"; } else { bgAudio.pause(); e.target.textContent = "Play"; } });
+    document.getElementById("musicMuteBtn").addEventListener("click", (e) => { bgAudio.muted = !bgAudio.muted; e.target.textContent = bgAudio.muted ? "Vol: Off" : "Vol: On"; });
+    bgAudio.addEventListener("timeupdate", () => {
+      document.getElementById("musicSeek").value = String((bgAudio.currentTime / (bgAudio.duration || 1)) * 100);
+      document.getElementById("musicTime").textContent = `${Math.floor(bgAudio.currentTime || 0)}s / ${Math.floor(bgAudio.duration || 0)}s`;
+    });
+
+    // Lienzo y envío
+    const canvas = document.getElementById("drawPad"), ctx = canvas.getContext("2d"), drawModal = document.getElementById("drawModal"), modalCanvas = document.getElementById("drawPadExpanded"), mctx = modalCanvas.getContext("2d");
+    let hasDrawing = false, tool = "pen", color = "#1b1918";
+    document.querySelectorAll(".swatch").forEach((s) => s.addEventListener("click", () => { document.querySelectorAll(".swatch").forEach((x) => x.classList.remove("active")); s.classList.add("active"); color = s.dataset.color; tool = "pen"; }));
+    document.getElementById("penToolBtn").addEventListener("click", () => { tool = "pen"; });
+    document.getElementById("eraserToolBtn").addEventListener("click", () => { tool = "eraser"; });
+    document.getElementById("clearPadBtn").addEventListener("click", () => { ctx.clearRect(0, 0, canvas.width, canvas.height); mctx.clearRect(0, 0, modalCanvas.width, modalCanvas.height); hasDrawing = false; });
+    document.getElementById("expandDrawBtn").addEventListener("click", () => { mctx.drawImage(canvas, 0, 0, modalCanvas.width, modalCanvas.height); drawModal.classList.add("open"); });
+    document.getElementById("closeDrawModalBtn").addEventListener("click", () => { ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(modalCanvas, 0, 0, canvas.width, canvas.height); drawModal.classList.remove("open"); });
+    function bindPad(c) {
+      const t = c.getContext("2d"); let down = false;
+      const pos = (e) => { const r = c.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * c.width, y: ((e.clientY - r.top) / r.height) * c.height }; };
+      c.addEventListener("pointerenter", () => { isOverDrawPad = true; syncCursors(); });
+      c.addEventListener("pointerleave", () => { isOverDrawPad = false; syncCursors(); down = false; });
+      c.addEventListener("pointerdown", (e) => { down = true; const p = pos(e); t.beginPath(); t.moveTo(p.x, p.y); hasDrawing = true; });
+      c.addEventListener("pointermove", (e) => { if (!down) return; const p = pos(e); t.lineCap = "round"; t.globalCompositeOperation = tool === "eraser" ? "destination-out" : "source-over"; t.strokeStyle = color; t.lineWidth = tool === "eraser" ? 18 : 4; t.lineTo(p.x, p.y); t.stroke(); });
+      c.addEventListener("pointerup", () => { down = false; t.globalCompositeOperation = "source-over"; });
+    }
+    bindPad(canvas); bindPad(modalCanvas);
+
+    let isAnon = false;
+    document.getElementById("namedModeBtn").addEventListener("click", () => { isAnon = false; document.getElementById("sender").disabled = false; });
+    document.getElementById("anonModeBtn").addEventListener("click", () => { isAnon = true; document.getElementById("sender").value = ""; document.getElementById("sender").disabled = true; });
+    document.querySelectorAll(".gift-option").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll(".gift-option").forEach((x) => x.classList.remove("active")); b.classList.add("active"); document.getElementById("selectedGift").value = b.dataset.gift; }));
+
+    async function loadLogbook() {
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/bitacora.json`); const data = await res.json();
+        const items = data ? Object.values(data).sort((a, b) => (b.created_at || 0) - (a.created_at || 0)).slice(0, 20) : [];
+        document.getElementById("notesWall").innerHTML = items.length ? items.map((it) => `<article class="note"><div class="note-header"><strong>${it.sender || "Anónimo"}</strong><span>${it.gift || "Cartita"}</span></div><p style="margin:0;">${it.message || ""}</p>${it.drawing_url ? `<img class="note-cloud-img" src="${it.drawing_url}" alt="Dibujo" />` : ""}</article>`).join("") : "Sin cartas aún.";
+      } catch (_) { document.getElementById("notesWall").textContent = "No se pudo cargar la bitácora."; }
+    }
+    loadLogbook();
+
+    document.getElementById("bdayForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const sender = isAnon ? "Anónimo" : (document.getElementById("sender").value.trim() || "Anónimo");
+      const gift = document.getElementById("selectedGift").value;
+      const message = document.getElementById("message").value.trim();
+      const link = document.getElementById("giftLink").value.trim() || null;
+      const drawing = hasDrawing ? canvas.toDataURL("image/jpeg", 0.78) : null;
+      const savePublic = document.getElementById("saveToLogbook").checked;
+      try { await fetch(FORMSPREE_URL, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ sender, gift, message, link, hasDrawing: Boolean(drawing) }) }); } catch (_) {}
+      if (savePublic) { try { await fetch(`${FIREBASE_DB_URL}/bitacora.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sender, gift, message, link, drawing_url: drawing, likes: 0, created_at: Date.now() }) }); await loadLogbook(); } catch (_) {} }
+      localStorage.setItem(LETTER_SENT_KEY, "1");
+      renderBadges();
+      e.target.reset();
+      document.getElementById("statusMsg").textContent = "¡Listo! Carta enviada.";
+      setModalCursorLock(true);
+      glitchTakeover.classList.add("show");
+    });
+  </script>
+</body>
+</html>
